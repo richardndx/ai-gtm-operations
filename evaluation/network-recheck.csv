@@ -1,0 +1,11 @@
+id,company,status,characters,pdf,candidate_links,milliseconds,source
+1,Stanford Health Care,OK,9362,10,15,3919,https://stanfordhealthcare.org/for-patients-visitors/medical-records.html
+2,Turner Construction,OK,6395,5,8,6365,https://www.turnerconstruction.com/subcontractors
+3,Legal Services NYC,HTTPStatusError,0,0,0,2408,https://www.legalservicesnyc.org/get-help-with-a-legal-issue/
+4,Navy Federal Credit Union,OK,10463,221,228,4522,https://www.navyfederal.org/forms.html
+5,San José State University,OK,219,0,3,3672,https://www.sjsu.edu/registrar/forms/
+6,UCLA Health,OK,4413,6,10,4468,https://www.uclahealth.org/patient-resources/medical-records
+7,Clark Construction,OK,2037,1,4,4630,https://www.clarkconstruction.com/business-with-us/suppliers
+8,Northwest Justice Project,OK,12289,0,6,4902,https://www.nwjustice.org/get-legal-help/
+9,BECU,OK,6365,111,115,3391,https://www.becu.org/support/forms
+10,University of Washington,OK,1777,0,24,3089,https://registrar.washington.edu/students/forms/

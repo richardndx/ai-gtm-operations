@@ -1,0 +1,163 @@
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from evaluation.run_benchmark import metrics
+from src import api, core, models
+from src.extract import extract
+
+
+class Ops(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = patch.object(core, "DB", Path(tmp.name) / "test.db")
+        path.start()
+        self.addCleanup(path.stop)
+        core.init()
+        self.client = TestClient(api.app, headers={"X-Local-Action": "review"})
+        self.page = extract(
+            "<title>Medical records</title><main><nav>noise</nav><script>secret</script><p>Print the authorization and mail it to the records department.</p><p>"
+            + ("Request the health records authorization. " * 5)
+            + '</p><a href="/files/X.PDF?q=1#test">Instructions</a><a href="apply">apply</a><form action="/intake"></form></main>',
+            "https://example.org/info",
+        )
+
+    def test_links(self):
+        self.assertEqual(
+            [a["kind"] for a in self.page.links], ["pdf", "candidate", "form"]
+        )
+        self.assertNotIn("noise", self.page.text)
+        self.assertNotIn("secret", self.page.text)
+        self.assertEqual(
+            self.page.links[0]["url"], "https://example.org/files/X.PDF?q=1"
+        )
+
+    def test_thin(self):
+        with self.assertRaises(ValueError):
+            extract("<main>Loading</main>", "https://example.org/")
+
+    def test_data(self):
+        self.assertEqual(len({x["domain"] for x in core.seeds()}), 50)
+        self.assertEqual(sum(x["split"] == "holdout" for x in core.seeds()), 20)
+        rows = json.loads((core.ROOT / "evaluation/routing.json").read_text())
+        self.assertEqual(list(metrics(rows))[-1][2]["fn"], 1)
+
+    def test_cache(self):
+        with patch.object(core, "fetch", return_value=self.page) as f:
+            core.process(1)
+            core.process(1)
+            self.assertEqual(f.call_count, 1)
+        self.assertEqual(api.snapshot()["accounts"][0]["cache"], 1)
+
+    def test_safety(self):
+        self.assertEqual(
+            self.client.post("/run", json={"ids": [1, 1]}).status_code, 400
+        )
+        self.assertEqual(
+            self.client.post(
+                "/run", headers={"origin": "https://example.com"}, json={"ids": [1]}
+            ).status_code,
+            403,
+        )
+        with patch.dict(os.environ, {"ENABLE_GEMINI": "no"}):
+            self.assertEqual(
+                self.client.post(
+                    "/run", json={"ids": [1], "mode": "gemini"}
+                ).status_code,
+                403,
+            )
+
+    def test_approval(self):
+        rid = core.process(1, imported=self.page)
+        data = {"run_id": rid, "action": "Approve"}
+        self.assertEqual(self.client.post("/decision", json=data).status_code, 200)
+        self.assertEqual(self.client.post("/decision", json=data).status_code, 409)
+        self.assertEqual(len(api.outbox()), 1)
+        self.assertEqual(self.client.post("/run", json={"ids": [1]}).status_code, 409)
+
+    def test_failure(self):
+        with patch.object(core, "fetch", side_effect=ValueError("bad")):
+            rid = core.process(1)
+        self.assertEqual(
+            self.client.post(
+                "/decision", json={"run_id": rid, "action": "Approve"}
+            ).status_code,
+            409,
+        )
+        self.assertEqual(
+            self.client.post(
+                "/decision", json={"run_id": rid, "action": "Reject"}
+            ).status_code,
+            400,
+        )
+        self.assertTrue(
+            self.client.post(
+                "/decision",
+                json={"run_id": rid, "action": "Escalate", "tag": "Scrape failure"},
+            ).is_success
+        )
+
+    def test_limits(self):
+        with core.db() as c:
+            for i in range(6):
+                core.reserve(c, "x", "gemini")
+            with self.assertRaises(ValueError):
+                core.reserve(c, "x", "gemini")
+            with self.assertRaises(ValueError):
+                core.reserve(c, "x", "tokens", 150001)
+            with self.assertRaises(ValueError):
+                core.reserve(c, "x", "firecrawl")
+
+    def test_model_contract(self):
+        quote = "Print the authorization and mail it to the records department."
+        replies = iter(
+            [
+                {"quote": quote, "hypothesis": "Is receipt confirmed?"},
+                {"role": core.ROLES["Healthcare"], "why": "Records ownership"},
+                {
+                    "opening": "Your instructions list a paper option.",
+                    "question": "How is receipt confirmed?",
+                    "offer": "I can share a request example.",
+                },
+                {"supported": False, "reason": "Needs human context"},
+            ]
+        )
+
+        def post(*args, **kwargs):
+            import httpx
+
+            return httpx.Response(
+                200,
+                request=httpx.Request("POST", "https://example.org"),
+                json={
+                    "candidates": [
+                        {"content": {"parts": [{"text": json.dumps(next(replies))}]}}
+                    ],
+                    "usageMetadata": {"promptTokenCount": 200, "totalTokenCount": 300},
+                },
+            )
+
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test"}),
+            patch.object(models.httpx, "post", side_effect=post) as f,
+        ):
+            core.process(1, "gemini", imported=self.page)
+            core.process(1, "gemini", imported=self.page)
+            self.assertEqual(f.call_count, 4)
+            self.assertEqual(api.snapshot()["accounts"][0]["state"], "Hold")
+
+    def test_stale(self):
+        rid = core.process(1, imported=self.page)
+        core.process(1, imported=self.page)
+        self.assertEqual(
+            self.client.post(
+                "/decision", json={"run_id": rid, "action": "Approve"}
+            ).status_code,
+            409,
+        )
