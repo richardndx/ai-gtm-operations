@@ -80,6 +80,14 @@ The second group used the revised buyer prompt. Since the accounts changed too, 
 
 **Offline replay.** I added checks for repeated sentences, question count, possible overstatements and portal pitches where the source mentions a digital option. The screen flagged all four saved drafts against captured source text, including the three previously passed to review. These are reasons for human inspection. The checks were designed using these examples, so performance on new accounts remains unmeasured. The revised writer and critic prompts still need a live run.
 
+### Cleveland Clinic draft
+
+Gemini made this suggestion twice in the same email.
+
+> You might consider implementing a secure digital portal to streamline these document transfers.
+
+The reviewer checked the fax and mail instructions. I checked the rest of the page and found MyChart. In [my rewrite](outreach.md#cleveland-clinic), I asked how staff confirm receipt when a patient switches channels.
+
 ## Paired writer and critic retest
 
 From the original pilot directory, run `python -m src.retest` once the daily budget permits. The script requires the local pilot database and checks all four saved page hashes before asking for a key. It holds the original quotes and proposed roles fixed, runs the revised writer and screens each draft before using the critic. Up to eight Gemini calls share the local dashboard budget. No repeat research, CRM changes or sends occur.

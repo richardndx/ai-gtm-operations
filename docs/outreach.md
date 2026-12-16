@@ -62,7 +62,9 @@ Suggested owner · Health information management director
 
 Your records page lists MyChart alongside fax and mail. When someone follows up in MyChart about a faxed request, how does your team check whether it arrived?
 
-<details><summary>Before editing</summary>
+The earlier version below is my own draft. In a separate test, [Gemini suggested a portal the clinic already had](evaluation-results.md#cleveland-clinic-draft).
+
+<details><summary>Before editing · my first draft</summary>
 
 Cleveland Clinic lists fax and mail for medical records requests. What happens when a signature is missing on a mailed request? I’m interested in how teams resolve that without asking someone to start over.
 
