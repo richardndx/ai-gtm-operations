@@ -61,3 +61,26 @@ class Pilot(unittest.TestCase):
             self.assertEqual(enrich.call_count, 10)
         self.assertEqual(len(batch.export()["accounts"]), 10)
         self.assertNotIn("GEMINI_API_KEY", batch.REPORT.read_text())
+
+    def test_sales_gates(self):
+        a = {
+            "state": "Review",
+            "body": "Draft",
+            "id": 9,
+            "company": "BECU",
+            "persona": "Owner",
+            "url": "https://example.org",
+        }
+        events = {"Validated": "", "Sent": "2026-12-04T12:00:00+00:00"}
+        self.assertEqual(
+            batch.sequence(a, "Approve", events, True)["due_utc"],
+            "2026-12-10T12:00:00+00:00",
+        )
+        events["Reply"] = ""
+        self.assertNotIn("follow_up", batch.sequence(a, "Approve", events, True))
+        events["Meeting booked"] = ""
+        self.assertIn("handoff", batch.sequence(a, "Approve", events, True))
+        events["Stop"] = ""
+        self.assertEqual(
+            batch.sequence(a, "Approve", events, True)["next"], "Stop outreach"
+        )

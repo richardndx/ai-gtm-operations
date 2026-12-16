@@ -58,7 +58,7 @@ Legal Services NYC loaded during the first check. A later request returned an HT
 | [Reserved-page comparison](docs/evaluation-results.md) | Precision rose from 6/14 to 5/5. Recall fell from 6/6 to 5/6. Small, project-labeled sample. |
 | [Second pass on ten shortlisted accounts](evaluation/pilot.csv) | Ten sources rechecked, ten drafts awaiting review. No outreach sent. |
 | Context filtering | 197,984 to 61,892 characters. Actual token savings remain unmeasured. |
-| [Automated tests](tests/test_ops.py) | 19 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
+| [Automated tests](tests/test_ops.py) | 20 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
 | Browser checks | Opened the capture at desktop and mobile widths. Tested the live batch, local approval, escalation, goals and weekly totals in Chromium. |
 
 These checks cover research and routing. They do not measure response rates, meetings, sales or actual Gemini quality. The [operations evidence map](docs/operations-playbook.md#what-the-work-demonstrates) distinguishes working controls from proposed field exercises.
@@ -100,3 +100,5 @@ Run `python batch.py` in the activated project environment with the dashboard st
 - A 65-second pause separates accounts. Provider and model validation errors stop the session. Inspect the last result before continuing. Failed or interrupted accounts stay marked to prevent duplicate spend.
 - For automatic continuation after a local daily limit, install `python -m pip install keyring` and run `python batch.py --schedule`. Keep Terminal open. It starts now, then waits until 9 AM local time the next day if necessary. This mode saves a credential in the macOS login Keychain under Fieldwork Gemini pilot and removes it on normal exit. If the process is killed, remove the entry in Keychain Access. The schedule does not survive a restart or recover automatically from provider errors.
 - Run `python batch.py --report` to regenerate `private/batch.json` without calling Gemini. Review the file locally before sharing. No API key is included.
+
+The report includes a next action per account. After recording events in the local dashboard, refresh with `python batch.py --report`. Only an approved, validated and manually sent opening starts the follow-up clock. After four weekdays, review the suggested question against the current source and confirm no external reply or opt-out before sending. The report uses recorded events and has no inbox access. A recorded reply pauses follow-ups. A booked meeting generates a handoff brief for the rep. The operator still confirms interest, recipient, permission and meeting details.

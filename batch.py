@@ -18,6 +18,107 @@ SERVICE = "Fieldwork Gemini pilot"
 REPORT = Path("private/batch.json")
 
 
+ANGLES = {
+    9: ("signed member forms", "Do branch and online submissions land in one queue?"),
+    15: ("student form routing", "Which requests most often reach the wrong office?"),
+    6: (
+        "release authorizations",
+        "How do patients confirm a printed form reached the right team?",
+    ),
+    16: (
+        "hospital selection",
+        "Does a paper request follow the same location rules as DocuSign?",
+    ),
+    25: ("registrar forms", "Which forms still require a physical signature?"),
+    11: ("faxed records requests", "How does your team flag a missing signature?"),
+    21: (
+        "mailed record requests",
+        "Can staff see if a mailed form has already arrived?",
+    ),
+    26: (
+        "records outside Connect",
+        "How do staff check paper requests alongside portal requests?",
+    ),
+    31: ("mailed release forms", "How can a patient without MyChart confirm receipt?"),
+    41: ("records requests", "Who routes requests that arrive in person?"),
+}
+
+
+def sequence(a, decision, events, current):
+    if "Stop" in events or decision in {"Reject", "Escalate"}:
+        return {"next": "Stop outreach"}
+    if a["state"] != "Review" or not a["body"] or not current:
+        return {"next": "Hold for evidence or owner review"}
+    topic, question = ANGLES[a["id"]]
+    if "Opportunity" in events:
+        return {"next": "Sales owns the opportunity"}
+    if "Meeting held" in events:
+        return {"next": "Confirm sales acceptance and record the agreed next step"}
+    if "Meeting booked" in events:
+        return {
+            "next": "Brief the rep before the meeting",
+            "handoff": f"{a['company']} · {a['persona']} · {topic}. Verify the actual contact, pain, volume, timing and decision process. Source: {a['url']}",
+            "discovery": question,
+        }
+    if "Reply" in events:
+        return {
+            "next": "Pause the sequence. Classify the reply manually. Stop on opt-out. Verify referrals before contact.",
+            "if_interested": f"Would a 15-minute walkthrough of {topic} with the person who owns the process be useful?",
+            "discovery": question,
+        }
+    if decision != "Approve":
+        return {
+            "next": "Review first email and verify the channel",
+            "subject": f"Question about {topic}",
+        }
+    if "Validated" not in events:
+        return {"next": "Verify the contact and role"}
+    if "Sent" not in events:
+        return {
+            "next": "Check permission and review the first email before manual delivery"
+        }
+    if "Follow-up" in events:
+        return {"next": "Wait for a reply. No further sequence messages."}
+    due = datetime.fromisoformat(events["Sent"])
+    for _ in range(4):
+        due += timedelta(days=1)
+        while due.weekday() > 4:
+            due += timedelta(days=1)
+    return {
+        "next": "Review follow-up"
+        if core.now() >= due.isoformat()
+        else "Wait until follow-up date",
+        "due_utc": due.isoformat(),
+        "follow_up": f"One quick question about {topic} at {a['company']}. {question} If this is already covered, I'll leave it here.",
+    }
+
+
+def play(c, a):
+    rid = a["run_id"]
+    decision = c.execute(
+        "SELECT action FROM decisions WHERE run_id=?", (rid,)
+    ).fetchone()
+    events = dict(c.execute("SELECT kind,stamp FROM activities WHERE run_id=?", (rid,)))
+    if c.execute("SELECT 1 FROM sqlite_master WHERE name='outcomes'").fetchone():
+        events.update(
+            c.execute("SELECT kind,stamp FROM outcomes WHERE run_id=?", (rid,))
+        )
+    current = c.execute(
+        "SELECT run_id FROM runs WHERE id=? ORDER BY rowid DESC LIMIT 1", (a["id"],)
+    ).fetchone()
+    return sequence(
+        a,
+        decision[0] if decision else None,
+        events,
+        bool(
+            current
+            and current[0] == rid
+            and datetime.fromisoformat(core.now()) - datetime.fromisoformat(a["stamp"])
+            < timedelta(days=30)
+        ),
+    )
+
+
 def setup():
     core.init()
     with core.db() as c:
@@ -28,12 +129,15 @@ def setup():
 def export():
     with core.db() as c:
         accounts = []
-        for row in c.execute("""SELECT p.id,a.company,p.stamp,p.status,r.state,r.reason,
+        for (
+            row
+        ) in c.execute("""SELECT p.id,a.company,a.url,p.stamp,p.status,r.state,r.reason,
                 r.evidence,t.persona,d.body,d.audit,p.run_id FROM pilot_accounts p
                 JOIN accounts a USING(id) LEFT JOIN runs r ON r.run_id=p.run_id
                 LEFT JOIN contacts t ON t.run_id=p.run_id
                 LEFT JOIN outreach_drafts d ON d.run_id=p.run_id ORDER BY p.stamp"""):
             account = dict(row)
+            account["sequence"] = play(c, account)
             account["steps"] = [
                 dict(x)
                 for x in c.execute(
