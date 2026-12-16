@@ -2,11 +2,17 @@
 
 ## Morning review
 
-1. Set the four UTC targets in Overview to match the team's agreed plan. Ten research runs is a safety ceiling, not a quota. Compare completed work with target and inspect specific records behind a miss.
+1. Set the four UTC targets in Overview to match the team's agreed plan. The app caps research at ten runs a day. Set the target independently. Compare completed work with target and inspect specific records behind a miss.
 2. Check stopped work, permission concerns and incorrect targeting before increasing volume. If a batch stalls, inspect its most recent trace and source before starting another. A failed capture never counts as completed research.
 3. Check the proposed contact's responsibilities against a current, permitted source. Check CRM ownership, duplicate opportunities and suppression status separately. A suggested role is not a verified person.
 4. Read the draft against the page. Verify the observation, question, proposed value and next step. Reject an inaccurate draft, leave feedback or escalate a policy question. A local approval locks the record and stores one draft.
 5. Export the seven-day CSV. Compare actual activity with agreed goals. A spike in sends without held meetings should trigger a targeting and messaging review before increasing volume.
+
+### Why I held Turner Construction
+
+The supplier page gave me five PDF links and an invitation to become a subcontractor. I still couldn’t tell how a completed application gets back to the team. Before drafting anything, I’d check the return instructions and look for an existing supplier portal.
+
+![Local review queue with Turner Construction on hold pending confirmation of the return method](live.png)
 
 ### Activity definitions
 
@@ -42,7 +48,7 @@ The console logs operator attestations. It has no direct CRM connection. A dupli
 | “No budget this quarter.” | Ask whether the issue is still a priority and whether a specific later check-in would help. No meeting credit. |
 | “Remove me.” | Stop immediately, follow the CRM suppression procedure and verify it propagated. |
 
-**Proposed cadence for an approved campaign.** On day one ask about the specific step. After three business days without a reply, offer a short workflow sketch. On day eight ask whether to close the loop. Stop on any reply and let the rep own the conversation. No automatic sends exist here.
+**Follow-up rule.** After four weekdays from a recorded first send, check the inbox and opt-out status before considering one follow-up. A logged reply or booking pauses the sequence. Close the sequence if there’s no response to that follow-up. The local app relies on the operator to record events and never sends email.
 
 ### BANT and handoff
 
