@@ -2,6 +2,17 @@
 
 [Back to the project](../README.md) · [Review an account](operations-playbook.md#morning-review)
 
+## Try it without installing anything
+
+Open the [dashboard](https://richardndx.github.io/ai-gtm-operations/) and turn on **Demo mode**.
+
+1. In **Overview**, choose a model and simulate three accounts.
+2. Open **Ready for review** to judge a draft. Open **On hold** to see what needs checking before approval.
+3. In **Models**, compare sample token counts, response times and costs. **Rule tests** shows how changing the selection rules affects which accounts you find.
+4. Open **Weekly review** to see your decisions and feedback.
+
+The demo uses 30 synthetic accounts. Model profiles use different example accounts and illustrative prices. They cannot establish which provider performs best. The demo sends no messages and makes no API calls. Switch it off to return to the original data. Reset the demo or reload the page to clear practice changes.
+
 ## Windows
 
 [Download the source ZIP](https://github.com/richardndx/ai-gtm-operations/archive/refs/heads/main.zip), extract it and open **start_windows.cmd** with Python 3.12 and the Windows launcher installed. First use installs the dependencies locally.
@@ -15,7 +26,7 @@ python -m pip install -r requirements.txt
 python -m src.api
 ```
 
-Open http://127.0.0.1:8765 and choose **Run 3 prospects**. Inspect the source in **Prospects**, review the evidence and open **Weekly 1:1**. The default path makes public web requests without paid model or Firecrawl calls.
+Open http://127.0.0.1:8765 and choose **Run 3 prospects**. Inspect the source in **Prospects**, review the evidence and open **Weekly review**. The default path makes public web requests without paid model or Firecrawl calls.
 
 ## Compare rules and Gemini
 

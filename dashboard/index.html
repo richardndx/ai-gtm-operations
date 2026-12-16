@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width, initial-scale=1"
   />
-  <title>Account review · Richard Dang</title>
+  <title>Fieldwork · Outbound operations</title>
   <style>
     * {
       box-sizing: border-box;
@@ -282,25 +282,1125 @@
         min-width: 550px;
       }
     }
+    body {
+      background: #f3f6f6;
+      color: #182f38;
+      font:
+        15px/1.55 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: #103537;
+    }
+    header > div,
+    main {
+      max-width: 1230px;
+      padding: 16px 4%;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -0.7px;
+    }
+    .brand svg {
+      width: 31px;
+      height: 31px;
+    }
+    .brand small {
+      font-weight: 400;
+      color: #c3dcd8;
+      border-left: 1px solid #517775;
+      padding-left: 15px;
+      margin-left: 5px;
+      letter-spacing: 0;
+    }
+    #mode {
+      font-size: 14px;
+    }
+    #toggle {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: #204a4c;
+      border-color: #507273;
+      color: white;
+      border-radius: 30px;
+      font-size: 14px;
+      padding: 8px 12px;
+    }
+    #toggle i {
+      background: #668384;
+      width: 32px;
+      height: 18px;
+      border-radius: 21px;
+      padding: 3px;
+    }
+    #toggle i:before {
+      display: block;
+      content: "";
+      background: white;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    #toggle[aria-checked="true"] i {
+      background: #43cfab;
+    }
+    #toggle[aria-checked="true"] i:before {
+      margin-left: auto;
+      background: #103537;
+    }
+    :focus-visible {
+      outline: 3px solid #3384cd;
+      outline-offset: 3px;
+    }
+    nav {
+      gap: 24px;
+      margin: 0 0 22px;
+    }
+    nav button {
+      font-size: 15px;
+      color: #4b626a;
+      padding: 6px 3px 14px;
+    }
+    nav .current {
+      color: #096457;
+      box-shadow: inset 0 -3px #098474;
+    }
+    h1 {
+      font:
+        700 32px/1.2 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      letter-spacing: -1px;
+      margin-bottom: 5px;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.35px;
+    }
+    .sub {
+      font-size: 16px;
+      color: #52666d;
+      margin-bottom: 20px;
+    }
+    .card {
+      border-color: #dbe4e4;
+      box-shadow: 0 2px 4px #17363705;
+      padding: 21px;
+      border-radius: 14px;
+    }
+    .card p {
+      max-width: 80ch;
+    }
+    .cards .card {
+      border-top: 3px solid #559a92;
+    }
+    .cards .card:nth-child(2) {
+      border-top-color: #477ebb;
+    }
+    .cards .card:nth-child(3) {
+      border-top-color: #c68c32;
+    }
+    .cards .card:nth-child(4) {
+      border-top-color: #758395;
+    }
+    .cap {
+      font-weight: 600;
+      line-height: 1.45;
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #405862;
+    }
+    small,
+    .caption {
+      color: #50646b;
+      font-size: 14px;
+    }
+    .num {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin: 4px 0;
+    }
+    .card + .wide {
+      margin-top: 15px;
+    }
+    th {
+      font-size: 13px;
+    }
+    th,
+    td {
+      padding: 12px 8px;
+    }
+    select,
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+    input {
+      border-radius: 6px;
+      border: 1px solid #bdd0cc;
+      padding: 7px;
+      max-width: 100%;
+      font-size: 15px;
+    }
+    button.on {
+      background: #076859;
+      border: 1px solid #076859;
+    }
+    button.on:hover {
+      background: #065047;
+    }
+    #practice:not(:empty) {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff4db;
+      color: #724518;
+      padding: 10px 16px;
+      border-radius: 9px;
+      margin: 0 0 17px;
+      gap: 6px;
+    }
+    #practice button {
+      background: none;
+      color: inherit;
+    }
+    .stack {
+      display: flex;
+      height: 11px;
+      background: #eef2f4;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 6px 0 16px;
+    }
+    .stack i,
+    .legend i {
+      background: #097b6e;
+    }
+    .stack i + i,
+    .legend i + i {
+      background: #829ce4;
+    }
+    .legend {
+      font-size: 14px;
+      color: #456067;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .legend i {
+      height: 11px;
+      width: 11px;
+      border-radius: 3px;
+    }
+    .legend i + i {
+      margin-left: 13px;
+    }
+    .compare {
+      width: 100%;
+      display: grid;
+      text-align: left;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1px 5px;
+      margin: 9px 0;
+      padding: 12px;
+    }
+    .compare small {
+      font-weight: 400;
+      grid-row: 2;
+    }
+    .compare span {
+      grid-column: 2;
+      grid-row: 1/3;
+    }
+    .compare.selected {
+      background: #e7f6f0;
+      border-color: #0a8270;
+    }
+    .labfilter label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #466065;
+    }
+    .labfilter b {
+      color: #193a43;
+    }
+    .pill {
+      border-radius: 8px;
+      background: #e1eee9;
+      color: #135848;
+      font-size: 14px;
+      padding: 6px 12px;
+      border: none;
+    }
+    .panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #e5efec;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+    .panel p {
+      margin: 0;
+    }
+    #msg:empty {
+      display: none;
+    }
+    @media (max-width: 780px) {
+      nav {
+        gap: 4px;
+        justify-content: space-between;
+      }
+      nav button {
+        font-size: 14px;
+        padding: 7px 1px 10px;
+      }
+      header > div,
+      main {
+        padding: 13px 3.6%;
+      }
+      .brand small,
+      #mode {
+        display: none;
+      }
+      .card {
+        padding: 14px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      .two,
+      .cards,
+      .queue {
+        gap: 10px;
+      }
+      .num {
+        font-size: clamp(20px, 5.9vw, 28px);
+      }
+      .cap,
+      small {
+        font-size: 13px;
+      }
+      .sub {
+        font-size: 15px;
+      }
+      .card table {
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 8px 4px;
+      }
+      .line > *,
+      .actions > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+      #toggle {
+        font-size: 13px;
+      }
+      .actions {
+        gap: 6px;
+      }
+    }
+    @media (max-width: 485px) {
+      nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px 8px;
+      }
+      nav button {
+        padding: 7px 1px;
+        font-size: 14px;
+      }
+      nav .current {
+        background: #e0eee9;
+        border-radius: 6px;
+        box-shadow: none;
+      }
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    button.jump {
+      display: block;
+      color: inherit;
+      text-align: left;
+      width: 100%;
+      background: white;
+      font-weight: 400;
+      white-space: normal;
+    }
+    .jump:hover,
+    .jump:focus-visible {
+      outline: 2px solid #087965;
+    }
+    .jump b,
+    .paths b {
+      display: block;
+      color: #00665a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 10px;
+    }
+    .paths {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+    .paths button {
+      white-space: normal;
+      text-align: left;
+      background: white;
+      border: 1px solid #c8d8d6;
+      color: inherit;
+      padding: 12px;
+      font-weight: 400;
+    }
+    .paths b {
+      margin: 0 0 5px;
+    }
+    .paths button[aria-pressed="true"],
+    .paths button:hover {
+      border-color: #007463;
+      background: #e6f5f0;
+    }
+    .paths button:last-child[aria-pressed="true"],
+    .paths button:last-child:hover {
+      background: #fff4db;
+      border-color: #ac6500;
+    }
+    .paths button:last-child b {
+      color: #8a5200;
+    }
+    .next {
+      padding: 10px 13px;
+      background: #e6f5f0;
+      border-left: 3px solid #007463;
+    }
+    .next.wait {
+      background: #fff4db;
+      border-color: #ac6500;
+    }
+    @media (max-width: 520px) {
+      .paths {
+        grid-template-columns: 1fr;
+      }
+      .paths button {
+        padding: 8px 12px;
+      }
+      .paths b {
+        margin: 0;
+      }
+    }
   </style>
   <header>
     <div class="line">
-      <b>FIELDWORK &nbsp; / &nbsp; GTM operations</b
-      ><span class="light" id="mode"></span>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            fill="#75e3bc"
+            d="M3 4h26l-5 6H3zM3 13h18l-5 6H3zM3 22h10l-5 6H3z"
+          /></svg
+        >Fieldwork <small>Outbound operations</small>
+      </div>
+      <div class="line">
+        <span id="mode" class="light"></span
+        ><button
+          id="toggle"
+          type="button"
+          role="switch"
+          aria-label="Demo mode"
+          aria-checked="false"
+          onclick="switchDemo()"
+        >
+          Demo mode <i></i>
+        </button>
+      </div>
     </div>
   </header>
   <main>
-    <nav id="nav"></nav>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <div id="practice"></div>
     <div id="msg" role="status"></div>
     <div id="body"></div>
     <div class="caption">
-      Richard Dang · Independent study of public organizational workflows. Roles
-      are suggestions. Approval saves a local draft only. No emails, meetings or
-      revenue are attributed to this work.
+      Richard Dang · Buyer roles are suggestions. Fieldwork saves drafts and
+      never sends emails.
     </div>
   </main>
   <script>
-    const snapshot = window.FIELDWORK_CAPTURE || null;
+    const published = window.FIELDWORK_CAPTURE || null;
+    let snapshot = published,
+      demo = false,
+      previous,
+      sandbox,
+      currentModel = 0,
+      scope = "pilot",
+      volume = 100;
+    const profiles = [
+      { name: "Gemini Flash-Lite", rate: [0.25, 1.5], speed: 1, size: 1 },
+      { name: "GPT-5 mini", rate: [0.3, 2], speed: 1.21, size: 1.14 },
+      { name: "Claude Haiku", rate: [1, 5], speed: 0.88, size: 0.91 },
+    ];
+    const stages = ["Research", "Buyer", "Copy", "QA"],
+      stageNames = ["Research", "Buyer fit", "Writing", "Quality check"];
+    const fmt = (n) => n.toLocaleString("en-US");
+    const money = (n) => (n == null ? "—" : "$" + n.toFixed(n >= 1 ? 2 : 5));
+    const pilot = [
+      {
+        run_id: 9,
+        cost_usd: 0.000179,
+        agent_name: "Research",
+        input_tokens: 446,
+        output_tokens: 45,
+        latency_ms: 984.3,
+        status: "ok",
+      },
+      {
+        run_id: 9,
+        cost_usd: 7.25e-5,
+        agent_name: "Buyer",
+        input_tokens: 68,
+        output_tokens: 37,
+        latency_ms: 1775.4,
+        status: "ok",
+      },
+      {
+        run_id: 15,
+        cost_usd: 0.000152,
+        agent_name: "Research",
+        input_tokens: 320,
+        output_tokens: 48,
+        latency_ms: 4588.2,
+        status: "ok",
+      },
+      {
+        run_id: 15,
+        cost_usd: 8.675e-5,
+        agent_name: "Buyer",
+        input_tokens: 71,
+        output_tokens: 46,
+        latency_ms: 3169.3,
+        status: "ok",
+      },
+      {
+        run_id: 6,
+        cost_usd: 0.00021125,
+        agent_name: "Research",
+        input_tokens: 569,
+        output_tokens: 46,
+        latency_ms: 1019.4,
+        status: "ok",
+      },
+      {
+        run_id: 6,
+        cost_usd: 8.1e-5,
+        agent_name: "Buyer",
+        input_tokens: 66,
+        output_tokens: 43,
+        latency_ms: 9622.9,
+        status: "ok",
+      },
+      {
+        run_id: 16,
+        cost_usd: 0.00021975,
+        agent_name: "Research",
+        input_tokens: 525,
+        output_tokens: 59,
+        latency_ms: 1528.2,
+        status: "ok",
+      },
+      {
+        run_id: 25,
+        cost_usd: 0.00012325,
+        agent_name: "Research",
+        input_tokens: 223,
+        output_tokens: 45,
+        latency_ms: 1543.3,
+        status: "ok",
+      },
+      {
+        run_id: 25,
+        cost_usd: 0.000104,
+        agent_name: "Buyer",
+        input_tokens: 152,
+        output_tokens: 44,
+        latency_ms: 985.8,
+        status: "ok",
+      },
+      {
+        run_id: 25,
+        cost_usd: 0.000136,
+        agent_name: "Copy",
+        input_tokens: 130,
+        output_tokens: 69,
+        latency_ms: 2902.9,
+        status: "ok",
+      },
+      {
+        run_id: 25,
+        cost_usd: 0.00010025,
+        agent_name: "QA",
+        input_tokens: 125,
+        output_tokens: 46,
+        latency_ms: 1226.9,
+        status: "ok",
+      },
+      {
+        run_id: 11,
+        cost_usd: 0.0002295,
+        agent_name: "Research",
+        input_tokens: 558,
+        output_tokens: 60,
+        latency_ms: 3243.0,
+        status: "ok",
+      },
+      {
+        run_id: 11,
+        cost_usd: 0.00011,
+        agent_name: "Buyer",
+        input_tokens: 146,
+        output_tokens: 49,
+        latency_ms: 1226.0,
+        status: "ok",
+      },
+      {
+        run_id: 11,
+        cost_usd: 0.000186,
+        agent_name: "Copy",
+        input_tokens: 150,
+        output_tokens: 99,
+        latency_ms: 5527.2,
+        status: "ok",
+      },
+      {
+        run_id: 11,
+        cost_usd: 9.675e-5,
+        agent_name: "QA",
+        input_tokens: 171,
+        output_tokens: 36,
+        latency_ms: 4605.6,
+        status: "ok",
+      },
+      {
+        run_id: 21,
+        cost_usd: 0.000126,
+        agent_name: "Research",
+        input_tokens: 270,
+        output_tokens: 39,
+        latency_ms: 1466.7,
+        status: "ok",
+      },
+      {
+        run_id: 21,
+        cost_usd: 9.1e-5,
+        agent_name: "Buyer",
+        input_tokens: 106,
+        output_tokens: 43,
+        latency_ms: 2864.2,
+        status: "ok",
+      },
+      {
+        run_id: 21,
+        cost_usd: 0.00014175,
+        agent_name: "Copy",
+        input_tokens: 123,
+        output_tokens: 74,
+        latency_ms: 1226.7,
+        status: "ok",
+      },
+      {
+        run_id: 21,
+        cost_usd: 8.4e-5,
+        agent_name: "QA",
+        input_tokens: 126,
+        output_tokens: 35,
+        latency_ms: 5016.3,
+        status: "ok",
+      },
+      {
+        run_id: 26,
+        cost_usd: 0.00012375,
+        agent_name: "Research",
+        input_tokens: 231,
+        output_tokens: 44,
+        latency_ms: 2610.7,
+        status: "ok",
+      },
+      {
+        run_id: 26,
+        cost_usd: 0.0001,
+        agent_name: "Buyer",
+        input_tokens: 112,
+        output_tokens: 48,
+        latency_ms: 1531.4,
+        status: "ok",
+      },
+      {
+        run_id: 26,
+        cost_usd: 0.000201,
+        agent_name: "Copy",
+        input_tokens: 132,
+        output_tokens: 112,
+        latency_ms: 7063.6,
+        status: "ok",
+      },
+    ];
+    const opts = () =>
+      profiles
+        .map(
+          (p, i) =>
+            `<option value="${i}" ${i === currentModel ? "selected" : ""}>${p.name}</option>`,
+        )
+        .join("");
+    function chooseModel(el) {
+      currentModel = +el.value;
+      render();
+    }
+    function switchDemo() {
+      if (busy || !d) return;
+      if (!demo) {
+        previous = { d, sel, filter, scope };
+        demo = true;
+        snapshot = null;
+        d = sandbox || makeDemo();
+        sel = 1;
+        filter = "All";
+        scope = "demo";
+      } else {
+        sandbox = d;
+        demo = false;
+        snapshot = published;
+        ({ d, sel, filter, scope } = previous);
+      }
+      $("msg").textContent = "";
+      render();
+      scrollTo(0, 0);
+    }
+    function resetDemo() {
+      if (!demo || !confirm("Reset all practice decisions and simulated runs?"))
+        return;
+      currentModel = 0;
+      d = makeDemo();
+      sel = 1;
+      filter = "All";
+      $("msg").textContent = "";
+      render();
+    }
+    const examples = [
+      [
+        "Healthcare",
+        "Medical Center",
+        "Health records lead",
+        "We accept release requests online and by fax.",
+        "How do staff match a fax to an online follow-up?",
+      ],
+      [
+        "Construction",
+        "Builders",
+        "Trade partner manager",
+        "Email the signed application and insurance certificate.",
+        "Who checks whether both documents arrived?",
+      ],
+      [
+        "Education",
+        "College",
+        "Registrar",
+        "Print the transfer form and return it to the registrar.",
+        "How do students know their form was received?",
+      ],
+      [
+        "Financial services",
+        "Credit Union",
+        "Member services lead",
+        "Bring a signed copy to any branch.",
+        "How do branch staff check for a prior online request?",
+      ],
+      [
+        "Legal",
+        "Legal Aid",
+        "Intake manager",
+        "Call intake before mailing a signed referral.",
+        "How does your team match a referral to the initial call?",
+      ],
+    ];
+    function makeDemo() {
+      const ledger = Array.from({ length: 7 }, (_, i) => ({
+        day: new Date(Date.now() - i * 86400000).toISOString().slice(0, 10),
+        counts: [0, 0, 0, 0],
+        targets: [8, 4, 3, 2],
+        outcomes: {
+          Reply: 0,
+          "Meeting booked": 0,
+          "Meeting held": 0,
+          Opportunity: 0,
+        },
+      }));
+      const x = {
+        benchmark: [
+          ["Broad", 12, 9, 0, 52000],
+          ["Focused", 10, 2, 2, 16000],
+        ].map(([version, tp, fp, fn, characters]) => ({
+          version,
+          tp,
+          fp,
+          fn,
+          characters,
+          split: "demo",
+          precision: tp / (tp + fp),
+          recall: tp / (tp + fn),
+        })),
+        accounts: [],
+        ledger,
+        events: [],
+        week: [],
+        trace: [],
+        outbox: 0,
+        budget: { account: 0 },
+        serial: 0,
+      };
+      const prefixes = [
+        "Juniper Cove",
+        "Eastmere",
+        "Copper Vale",
+        "Brightbank",
+        "Willow Crest",
+        "North Fern",
+      ];
+      for (let i = 0; i < 30; i++) {
+        const [industry, suffix, persona] = examples[i % 5];
+        const a = {
+          id: i + 1,
+          company: prefixes[Math.floor(i / 5)] + " " + suffix,
+          industry,
+          persona,
+          samples: [],
+          state: "Pending",
+        };
+        x.accounts.push(a);
+        if (i >= 24) continue;
+        const day = i < 6 ? 0 : 1 + Math.floor((i - 6) / 3);
+        simulate(x, a, i % 3, day);
+        if (i >= 6) {
+          const action =
+            a.state === "Review"
+              ? i % 4
+                ? "Approve"
+                : "Reject"
+              : a.state === "Hold"
+                ? "Escalate"
+                : "Reject";
+          const reason =
+            action === "Approve"
+              ? ""
+              : a.state === "Hold"
+                ? "Wrong persona"
+                : a.state === "Review"
+                  ? "Weak pain point"
+                  : "Bad ICP fit";
+          demoDecision(
+            x,
+            a,
+            action,
+            reason,
+            action === "Escalate" ? "Confirm who owns the intake process." : "",
+            day,
+          );
+          if (action === "Approve") {
+            demoEvent(x, a, "Validated", day);
+            demoEvent(x, a, "Sent", day);
+            if (i % 2) demoEvent(x, a, "Follow-up", day);
+            if (i % 3 === 0) {
+              demoEvent(x, a, "Reply", day);
+              demoEvent(x, a, "Meeting booked", day);
+            }
+          }
+        }
+      }
+      return x;
+    }
+    function simulate(x, a, m, day = 0) {
+      const p = profiles[m],
+        id = a.id;
+      const [, , , evidence, question] = examples[(id - 1) % 5];
+      const bad = id % 5 === 0,
+        unsure = id % 5 === 2,
+        weak = (id + m * 3) % 11 === 0;
+      const count = bad ? 1 : unsure ? 2 : 4;
+      const run = "sample-" + ++x.serial;
+      const stamp = day
+        ? x.ledger[day].day + "T09:00:00Z"
+        : new Date().toISOString();
+      const previousDay = a.stamp?.slice(0, 10);
+      Object.assign(a, {
+        run_id: run,
+        stamp,
+        mode: p.name,
+        hash: "sample",
+        cache: 0,
+        pdf: bad ? 0 : 1,
+        state: bad ? "Disqualified" : unsure || weak ? "Hold" : "Review",
+        score: bad ? 25 : unsure ? 55 : 85,
+        reason: bad
+          ? "The page shows no manual steps"
+          : unsure
+            ? "We don’t know who handles this process"
+            : weak
+              ? "Unsupported claim"
+              : "Check whether the email asks the right person.",
+        evidence: bad
+          ? "All requests are handled in a single online portal."
+          : evidence,
+        bant: JSON.stringify({
+          Budget: "Unknown",
+          Authority: "Unverified",
+          Need: "Ask about exceptions",
+          Timing: "Unknown",
+        }),
+        body:
+          count === 4
+            ? [
+                "Your instructions say",
+                "I noticed this step",
+                "On your forms page I saw",
+              ][m] +
+              " “" +
+              evidence +
+              "” " +
+              question +
+              (weak ? " This will eliminate every delay." : "")
+            : "",
+        audit: weak
+          ? "Hold the unsupported promise."
+          : "Check the source and recipient before approval.",
+        latency_ms: 0,
+      });
+      if (previousDay !== stamp.slice(0, 10)) x.ledger[day].counts[0]++;
+      if (day === 0) x.budget.account++;
+      for (let j = 0; j < count; j++) {
+        const input = Math.round(
+            ([480, 132, 204, 260][j] + ((id * 17) % 83)) * p.size,
+          ),
+          output = Math.round(([49, 33, 62, 45][j] + (id % 19)) * p.size);
+        const ms = Math.round((650 + id * 31 + j * 180) * p.speed);
+        x.trace.push({
+          id,
+          run_id: run,
+          model: m,
+          mode: p.name,
+          agent_name: stages[j],
+          input_tokens: input,
+          output_tokens: output,
+          latency_ms: ms,
+          status: "ok",
+          cost_usd: (input * p.rate[0] + output * p.rate[1]) / 1e6,
+        });
+        a.latency_ms += ms;
+      }
+    }
+    function demoDecision(x, a, action, reason, note, day = 0) {
+      const stamp = x.ledger[day].day;
+      if (action === "Feedback") a.feedback = note;
+      else {
+        Object.assign(a, { action, tag: reason, note });
+        if (action === "Approve") x.outbox++;
+      }
+      x.week = x.week.filter((w) => w.id !== a.id);
+      x.week.push({
+        id: a.id,
+        company: a.company,
+        stamp,
+        action: a.action || action,
+        tag: a.tag,
+        note: a.note,
+        feedback: a.feedback,
+      });
+    }
+    function demoEvent(
+      x,
+      a,
+      kind,
+      day = 0,
+      ref = "SIM-" + (x.events.length + 1),
+    ) {
+      const row = x.ledger[day];
+      x.events.push({ run_id: a.run_id, kind, reference: ref, stamp: row.day });
+      const k = ["", "Validated", "Sent", "Follow-up"].indexOf(kind);
+      if (k > 0) row.counts[k]++;
+      else if (kind in row.outcomes) row.outcomes[kind]++;
+    }
+    function practice(path, v) {
+      let notice = "Practice changes saved in this tab.";
+      if (path === "run") {
+        for (const id of v.ids) {
+          let a = d.accounts.find((a) => a.id === id);
+          if (!a.action) simulate(d, a, currentModel);
+        }
+        notice =
+          "Simulated " +
+          v.ids.length +
+          " account(s) with " +
+          profiles[currentModel].name +
+          ". No API calls.";
+      } else if (path === "goals")
+        d.ledger[0].targets = [v.research, v.validated, v.sent, v.followup];
+      else if (path === "decision" || path === "activity") {
+        const a = d.accounts.find((a) => a.run_id === v.run_id);
+        if (!a) return;
+        if (path === "decision") {
+          if (["Reject", "Escalate"].includes(v.action) && !v.tag) {
+            $("msg").textContent = "Choose a reason first.";
+            return;
+          }
+          if (v.action === "Feedback" && !v.note.trim()) {
+            $("msg").textContent = "Add a short note first.";
+            return;
+          }
+          demoDecision(d, a, v.action, v.tag, v.note);
+        } else {
+          if (d.events.some((e) => e.reference === v.reference)) {
+            $("msg").textContent = "That event ID is already in use.";
+            return;
+          }
+          demoEvent(d, a, v.kind, 0, v.reference);
+        }
+      }
+      $("msg").textContent = notice;
+      render();
+    }
+    function demoCSV() {
+      if (!demo) return;
+      const rows = [
+        ["Synthetic day", ...measures, ...Object.keys(d.ledger[0].outcomes)],
+        ...d.ledger.map((r) => [
+          r.day,
+          ...r.counts,
+          ...Object.values(r.outcomes),
+        ]),
+      ];
+      const url = URL.createObjectURL(
+        new Blob([rows.map((r) => r.join(",")).join("\n")], {
+          type: "text/csv",
+        }),
+      );
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "synthetic-activity.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function stats(rows) {
+      const calls = rows.filter(
+        (t) => stages.includes(t.agent_name) && t.status !== "cache",
+      );
+      const sum = (k) =>
+        calls.some((t) => t[k] == null)
+          ? null
+          : calls.reduce((n, t) => n + t[k], 0);
+      const input = sum("input_tokens"),
+        output = sum("output_tokens");
+      const latency = calls.map((x) => x.latency_ms).sort((a, b) => a - b);
+      return {
+        calls: calls.length,
+        ok: calls.filter((t) => t.status === "ok").length,
+        input,
+        output,
+        total: input == null || output == null ? null : input + output,
+        cost: sum("cost_usd"),
+        time: calls.length
+          ? (latency[Math.ceil(calls.length * 0.95) - 1] / 1000).toFixed(2) +
+            " s"
+          : "—",
+        runs: new Set(calls.map((t) => t.run_id)).size,
+      };
+    }
+    function modelLab() {
+      const local = !snapshot && !demo && scope === "local";
+      const rows = demo
+        ? d.trace.filter((t) => t.model === currentModel)
+        : local
+          ? d.trace
+          : pilot;
+      const s = stats(rows),
+        num = (x) => (x == null ? "—" : fmt(x));
+      const split = stages.map((k) =>
+        stats(rows.filter((t) => t.agent_name === k)),
+      );
+      const max = Math.max(1, ...split.map((x) => x.total || 0));
+      const models = demo
+        ? profiles.map((p, i) => stats(d.trace.filter((t) => t.model === i)))
+        : [s];
+      const passed = demo
+        ? d.accounts.filter(
+            (a) =>
+              a.mode === profiles[currentModel].name && a.state === "Review",
+          ).length
+        : local
+          ? d.accounts.filter(
+              (a) => a.mode === "gemini" && a.state === "Review",
+            ).length
+          : 3;
+      const modelName = demo
+        ? profiles[currentModel].name
+        : "Gemini 3.1 Flash-Lite";
+      return `<div class="labfilter line">
+ <label>${demo ? "Model" : "Data source"} ${demo ? `<select id="modelChoice" onchange="chooseModel(this)">${opts()}</select>` : snapshot ? "<b>Gemini 3.1 Flash-Lite · 8-account pilot</b>" : `<select onchange="scope=this.value;render()"><option value="pilot">Gemini · Recorded pilot</option><option value="local" ${local ? "selected" : ""}>Gemini · Local history</option></select>`}</label>
+ ${demo ? '<span class="tag amber">Synthetic results</span>' : button("Try models in Demo mode", "switchDemo()", "on")}</div>
+ <div class=cards>${card("Tokens used", num(s.total), num(s.input) + " in · " + num(s.output) + " out")}${card(demo ? "Simulated calls" : "API calls", s.calls, s.ok + " successful · " + s.runs + " runs")}${card("Time per call", s.time, "95% of calls finished by this time")}${card("Estimated cost", money(s.cost), demo ? "Illustrative only" : "At paid rates")}</div>
+ <div class=two>
+ <section class=card><h2>Tokens by stage</h2><div class=legend><i></i>Input <i></i>Output</div>
+ ${split
+   .map(
+     (
+       x,
+       i,
+     ) => `<div class=line><span>${stageNames[i]} <small>· ${x.calls} calls</small></span><b>${num(x.total)}</b></div>
+ <div class="stack" title="${num(x.input)} input, ${num(x.output)} output"><i style="width:${(100 * x.input) / max}%"></i><i style="width:${(100 * x.output) / max}%"></i></div>`,
+   )
+   .join("")}
+ <details><summary>View token counts and cost</summary><table><thead><tr><th>Stage</th><th>In</th><th>Out</th><th>Cost</th></tr></thead><tbody>${split.map((x, i) => `<tr><td>${stageNames[i]}</td><td>${num(x.input)}</td><td>${num(x.output)}</td><td>${money(x.cost)}</td></tr>`).join("")}</tbody></table></details></section>
+ <section class=card><h2>${demo ? "Model comparison" : "Draft quality"}</h2>
+ ${
+   demo
+     ? `<p>Choose a model to inspect its simulated runs.</p>
+ ${profiles.map((p, i) => `<button class="compare ${i === currentModel ? "selected" : ""}" onclick="currentModel=${i};render()" aria-pressed="${i === currentModel}"><b>${p.name}</b><small>${models[i].runs} runs · ${num(models[i].total)} tokens</small><span>${models[i].time}</span></button>`).join("")}
+ <small>Each model uses different sample accounts. Times are simulated.</small>`
+     : local
+       ? `<p>${passed} latest Gemini drafts are ready for review.</p><p>Usage includes all recorded local model calls. Cached results are excluded.</p>${button("Open prospects", "go(1)", "on")}`
+       : `<p>Gemini wrote four drafts. Three passed automated checks. All four needed edits.</p>${bar("Drafts written", 4, 4)}${bar("Passed automated checks", 3, 4)}${bar("Ready after human review", 0, 4, true)}<a href="https://github.com/richardndx/ai-gtm-operations/blob/main/docs/evaluation-results.md#outreach-quality-review" target="_blank" rel="noopener">Read the review notes ↗</a>`
+ }
+ </section></div>
+ <section class="card"><div class="line"><div><h2>Estimate the cost</h2><small>Choose a batch size to estimate usage for ${modelName}. No model calls are made.</small></div>
+ <label>Accounts <select onchange="volume=+this.value;render()">${[10, 50, 100, 500, 1000].map((v) => `<option ${volume === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
+ <div class=strip>${s.runs && s.total != null && s.cost != null ? `<b>${fmt(Math.round((volume * s.total) / s.runs))} tokens</b> · ${money((volume * s.cost) / s.runs)} estimated for ${volume} accounts` : "No complete usage data yet."}</div>
+ <small>${demo ? "Synthetic prices and times are for practice only." : "Costs are estimates, not charges. The pilot used $0.25 per million input and $1.50 per million output tokens."} </small></section>`;
+    }
+
     let d = snapshot,
       tab = 0,
       sel = 1,
@@ -319,7 +1419,45 @@
             "'": "&#39;",
           })[k],
       );
-    const labels = ["Overview", "Prospects", "Experiments", "Weekly 1:1"];
+    const labels = [
+      "Overview",
+      "Prospects",
+      "Models",
+      "Rule tests",
+      "Weekly review",
+    ];
+    function intro() {
+      const info = [
+        [
+          "Daily overview",
+          demo
+            ? "Run a practice batch and see which accounts need attention."
+            : snapshot
+              ? "Choose a draft to review or find out why an account is on hold."
+              : "Check today’s targets and see which accounts need attention.",
+        ],
+        [
+          "Prospect review",
+          snapshot
+            ? "Choose an account to see its source and next step."
+            : "Review a draft or check why outreach is paused.",
+        ],
+        [
+          "Model performance",
+          demo
+            ? "Compare simulated models by speed, token use and estimated cost."
+            : "See how many tokens Gemini used and how many drafts needed edits.",
+        ],
+        ["Rule tests", "See how often each rule found the right accounts."],
+        [
+          "Weekly review",
+          snapshot
+            ? "See a past escalation and what changed after the draft review."
+            : "Check progress, review blockers and plan the next change.",
+        ],
+      ][tab];
+      return "<h1>" + info[0] + "</h1><p class=sub>" + info[1] + "</p>";
+    }
     const count = (s) =>
       d.accounts.filter((a) => (a.action || a.state || "Pending") === s).length;
     const card = (title, n, note) =>
@@ -330,6 +1468,52 @@
       "</div><small>" +
       note +
       "</small></section>";
+
+    const statusName = (k) =>
+      ({
+        Review: "Ready for review",
+        Hold: "On hold",
+        Approve: "Approved",
+        Reject: "Rejected",
+        Escalate: "Escalated",
+        All: "All accounts",
+      })[k] || k;
+    const paths = [
+      [
+        "Review",
+        "Read the draft and decide whether to approve it.",
+        "View drafts",
+      ],
+      [
+        "Hold",
+        "Verify the missing details. Approval is paused.",
+        "See what’s missing",
+      ],
+    ];
+    function pathButton(i, overview = false) {
+      const [key, note, cta] = paths[i],
+        name = statusName(key),
+        total = count(key);
+      return `<button class="${overview ? "card jump" : ""}" onclick="filter='${key}';go(1)" ${overview ? "" : 'aria-pressed="' + (filter === key) + '"'}>${overview ? `<div class=cap>${name}</div><div class=num>${total}</div><small>${note}</small><b>${cta} →</b>` : `<b>${name} (${total})</b>${note}`}</button>`;
+    }
+    function nextStep(a) {
+      if (a.action) return "";
+      if (a.state === "Review")
+        return "<p class=next><b>Check the draft.</b> Does it reach the right person and match the source?</p>";
+      if (a.state !== "Hold") return "";
+      const reason = a.reason || "Missing information";
+      const task =
+        reason === "Confirm return method"
+          ? "Find out how people submit the completed form. A PDF alone doesn’t tell us."
+          : /owner|buyer|persona/i.test(reason)
+            ? "Confirm who owns this process before addressing the email."
+            : /claim|quote/i.test(reason)
+              ? "Check the claim against the source. Remove anything you can’t verify."
+              : /extract|http/i.test(reason)
+                ? "Check the source page and retry the research."
+                : "Verify the missing detail or escalate it before outreach.";
+      return `<p class="next wait"><b>Blocked · ${esc(reason === "Confirm return method" ? "How is the form returned?" : reason)}</b><br>${task}</p>`;
+    }
     const tag = (s) =>
       '<span class="tag ' +
       (s === "Hold" || s === "Escalate"
@@ -338,7 +1522,7 @@
           ? ""
           : "grey") +
       '">' +
-      esc(s) +
+      esc(statusName(s)) +
       "</span>";
     const bar = (name, val, total, alt = false) =>
       "<div class=line><span>" +
@@ -377,15 +1561,20 @@
           : { cache: "no-store" },
       );
       const x = await r.json();
-      if (!r.ok) throw Error(x.detail || "Request failed");
+      if (!r.ok)
+        throw Error(
+          x.detail ||
+            "Couldn’t save or load this change. Refresh and check the record.",
+        );
       return x;
     }
     async function update(path, payload) {
+      if (demo) return practice(path, payload);
       if (busy || snapshot) return;
       busy = true;
       $("msg").textContent =
         path === "run"
-          ? "Reading public sources. Results update when the batch completes…"
+          ? "Checking websites. Results will appear when the batch finishes…"
           : "Refreshing…";
       try {
         if (path) await api(path, payload);
@@ -406,6 +1595,9 @@
       });
     }
     function controls(ids) {
+      if (demo)
+        return `<div class=actions><label>Model <select id="simModel" onchange="chooseModel(this)">${opts()}</select></label>${button("Simulate " + (ids.length === 1 ? "account" : ids.length + " accounts"), "update('run',{ids:[" + ids.join(",") + "]})", "on")}</div>`;
+
       return snapshot
         ? ""
         : '<div class=actions><select id=engine aria-label="Engine"><option value=rules>Python rules</option>' +
@@ -426,15 +1618,15 @@
     const measures = [
       "Accounts researched",
       "Contacts validated",
-      "First touches sent",
+      "First emails sent",
       "Follow-ups completed",
     ];
     function ledger() {
       const row = d.ledger[0];
       return (
-        "<details class=card open><summary>Activity vs. target · " +
+        "<details class=card open><summary>Today’s goals · " +
         row.day +
-        " UTC</summary><small>Research counts unique fresh captures. Record verified external activity on approved prospects. An approval never counts as a send.</small><div class=wide><table><tr><th>Measure</th><th>Logged</th><th>Daily target</th><th>Remaining</th></tr>" +
+        " UTC</summary><small>Each newly researched account counts once per day. Approval alone never counts as a sent email.</small><div class=wide><table><tr><th>Measure</th><th>Logged</th><th>Daily target</th><th>Remaining</th></tr>" +
         measures
           .map(
             (label, i) =>
@@ -457,14 +1649,17 @@
           .join("") +
         "</table></div><div class=actions>" +
         button("Save targets", "saveTargets()") +
-        ' <a href="/activity.csv">Download 7-day CSV</a></div></details>'
+        (demo
+          ? button("Export practice CSV", "demoCSV()")
+          : ' <a href="/activity.csv">Download 7-day CSV</a>') +
+        "</div></details>"
       );
     }
     function saveTargets() {
       const v = measures.map((_, i) => $("g" + i).valueAsNumber);
       if (!v.every((n) => Number.isInteger(n) && n >= 0) || v[0] > 10) {
         $("msg").textContent =
-          "Enter all four whole-number goals. Research has a ten-run ceiling.";
+          "Enter four whole numbers, all zero or higher. Set the research goal to 10 or fewer.";
         return;
       }
       update("goals", {
@@ -482,7 +1677,8 @@
       if (!kinds.includes("Sent")) {
         options.push(kinds.includes("Validated") ? "Sent" : "Validated");
       } else {
-        if (!kinds.includes("Reply") && !kinds.includes("Meeting booked")) options.push("Follow-up");
+        if (!kinds.includes("Reply") && !kinds.includes("Meeting booked"))
+          options.push("Follow-up");
         if (!kinds.includes("Reply")) options.push("Reply");
         if (!kinds.includes("Meeting booked")) options.push("Meeting booked");
         else if (!kinds.includes("Meeting held")) options.push("Meeting held");
@@ -490,7 +1686,9 @@
       }
       options.push("Stop");
       return (
-        "<h3>External activity log</h3><small>Log only completed work with a unique CRM event ID. No names or emails. Recording an event never contacts a prospect.</small>" +
+        (demo
+          ? "<h3>Practice activity</h3><small>Choose what happened next. Leave the ID blank to create a sample ID.</small>"
+          : "<h3>External activity log</h3><small>Use a unique CRM ID for each completed activity. Leave out names and email addresses.</small>") +
         events
           .map(
             (x) =>
@@ -513,10 +1711,10 @@
       );
     }
     function recordEvent() {
-      const reference = $("ref").value.trim();
+      const reference =
+        $("ref").value.trim() || (demo ? "SIM-" + (d.events.length + 1) : "");
       if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{2,79}$/.test(reference)) {
-        $("msg").textContent =
-          "Provide a unique event reference (3–80 characters).";
+        $("msg").textContent = "Enter a new event ID with 3 to 80 characters.";
         return;
       }
       update("activity", {
@@ -525,45 +1723,11 @@
         reference,
       });
     }
-    function weeklyCounts() {
-      const outcomes = Object.keys(d.ledger[0].outcomes).map(k =>
-        k + " · " + d.ledger.reduce((sum, day) => sum + day.outcomes[k], 0) + " logged over 7 UTC days"
-      );
-      return measures
-        .map((name, i) => {
-          const actual = d.ledger.reduce((s, x) => s + x.counts[i], 0);
-          const targetDays = d.ledger.filter((x) => x.targets[i] !== null);
-          const total = targetDays.reduce((s, x) => s + x.targets[i], 0);
-          return (
-            name +
-            " · " +
-            actual +
-            " logged over 7 UTC days · " +
-            (targetDays.length
-              ? targetDays.reduce((s, x) => s + x.counts[i], 0) +
-                " / " +
-                total +
-                " on " +
-                targetDays.length +
-                " days with targets"
-              : "no targets set")
-          );
-        })
-        .concat(outcomes).join("\n");
-    }
-
     function overview() {
-      const done = d.accounts.filter((x) => x.state && x.state !== "Running"),
+      const done = d.accounts.filter(
+          (x) => x.state && x.state !== "Pending" && x.state !== "Running",
+        ),
         n = done.length;
-      const llm = d.trace.filter(
-        (t) =>
-          ["Research", "Buyer", "Copy", "QA"].includes(t.agent_name) &&
-          t.status !== "cache",
-      );
-      const total = (k) =>
-        llm.some((t) => t[k] == null)
-          ? "Unknown"
-          : llm.reduce((a, t) => a + t[k], 0);
       const lat = done.map((x) => x.latency_ms).sort((a, b) => a - b);
       const human = d.week.filter(
         (x) => x.action === "Approve" || x.action === "Reject",
@@ -575,9 +1739,10 @@
         .sort((a, b) => (a.stamp || "").localeCompare(b.stamp || ""))
         .slice(0, 3);
       return (
-        "<div class=cap>Document automation · Five industries</div><h1>Which accounts deserve a conversation?</h1><p>Look for a specific handoff someone still handles manually. Verify the process owner before contacting anyone.</p>" +
         (snapshot
-          ? '<p><b>Gemini pilot</b> · <a href="https://github.com/richardndx/ai-gtm-operations#the-email-i-would-have-stopped" target="_blank" rel="noopener">Why I stopped a portal pitch to Cleveland Clinic</a></p>' +
+          ? '<div class="panel"><p><b>Gemini pilot</b> · <a href="https://github.com/richardndx/ai-gtm-operations#the-email-i-would-have-stopped" target="_blank" rel="noopener">Why I stopped a portal pitch to Cleveland Clinic</a></p>' +
+            button("See model usage", "go(2)", "on") +
+            "</div>" +
             "<small>Rules and templates · " +
             esc(done[0]?.stamp.slice(0, 10)) +
             " · Read-only results</small>"
@@ -588,25 +1753,27 @@
             esc(list.map((x) => x.company).join(", ")) +
             " · " +
             (d.budget.account || 0) +
-            "/10 runs today</small>") +
+            (demo
+              ? " simulated runs today</small>"
+              : "/10 runs today</small>")) +
         "<div class=cards>" +
-        card("Reviewed by rules", n, "of 50 source pages") +
-        card("Review queue", count("Review"), "accounts awaiting review") +
-        card("On hold", count("Hold"), "needs more evidence") +
         card(
-          "Disqualified",
-          count("Disqualified"),
-          "current source insufficient",
+          snapshot ? "Accounts checked" : "Researched",
+          n,
+          "of " + d.accounts.length + " accounts",
         ) +
+        pathButton(0, true) +
+        pathButton(1, true) +
+        `<button class="card jump" onclick="filter='Disqualified';go(1)"><div class=cap>Disqualified</div><div class=num>${count("Disqualified")}</div><small>The account didn’t meet the selection rules.</small><b>See why →</b></button>` +
         "</div>" +
         (snapshot
           ? ""
           : ledger() +
-            "<div class=strip>Seven days · " +
+            "<div class=strip>Last 7 days · " +
             approved +
-            " approved / " +
+            " approved out of " +
             human.length +
-            " decided · " +
+            " approvals and rejections · " +
             (human.length
               ? Math.round((100 * approved) / human.length) + "% approved"
               : "Approval rate pending") +
@@ -614,25 +1781,37 @@
             count("Escalate") +
             " escalated · " +
             errors +
-            ' failed runs overall · <a href="/outbox" target=_blank>Open local outbox</a></div>') +
-        "<div class=two><section class=card><h2>Where to start</h2>" +
-        [
-          [
-            1,
-            "Stanford Health Care",
-            "A paper option coexists with online access. Ask who handles exceptions.",
-          ],
-          [
-            2,
-            "Turner Construction",
-            "Five PDF links. Check how subcontractors return a completed application.",
-          ],
-          [
-            35,
-            "University of Florida",
-            "Inspect an alternate mail option that the matcher missed.",
-          ],
-        ]
+            (demo
+              ? " failed runs · " +
+                button("Model usage", "go(2)", "plain") +
+                "</div>"
+              : ' failed runs overall · <a href="/outbox" target=_blank>Open local outbox</a></div>')) +
+        "<div class=two><section class=card><h2>Accounts to explore</h2>" +
+        (demo
+          ? d.accounts
+              .filter(
+                (a) => a.run_id && !a.action && a.state !== "Disqualified",
+              )
+              .slice(0, 3)
+              .map((a) => [a.id, a.company, a.reason])
+          : [
+              [
+                1,
+                "Stanford Health Care",
+                "Patients can use paper or go online. Who handles paper requests?",
+              ],
+              [
+                2,
+                "Turner Construction",
+                "How do subcontractors return a completed application?",
+              ],
+              [
+                35,
+                "University of Florida",
+                "The rules missed an option to mail the form.",
+              ],
+            ]
+        )
           .map(
             ([id, a, t]) =>
               button(a, "openAccount(" + id + ")", "plain") +
@@ -641,38 +1820,30 @@
               "</p>",
           )
           .join("") +
-        "</section><section class=card><h2>Pages captured by sector</h2>" +
+        "</section><section class=card><h2>Pages checked by industry</h2>" +
         [...new Set(d.accounts.map((a) => a.industry))]
           .map((k) =>
-            bar(k, done.filter((x) => x.industry === k && x.hash).length, 10),
+            bar(
+              k,
+              done.filter((x) => x.industry === k && x.hash).length,
+              d.accounts.filter((a) => a.industry === k).length,
+            ),
           )
           .join("") +
         "</section></div>" +
-        "<div class=card><div class=line><h2>Run telemetry</h2>" +
-        button("Inspect prospects", "go(1)", "on") +
-        "</div><p>Latest account runs · Median " +
+        "<details class=card><summary>How the research ran</summary><p>Median time · " +
         (n ? lat[Math.floor((n - 1) / 2)] + " ms" : "—") +
-        " · P95 " +
-        (n ? lat[Math.ceil(n * 0.95) - 1] + " ms" : "—") +
         " · " +
         done.filter((x) => x.cache).length +
-        " page cache hits</p><p>All runs · " +
-        llm.length +
-        " model requests · " +
-        total("input_tokens") +
-        " input / " +
-        total("output_tokens") +
-        " output tokens · Paid equivalent " +
-        (typeof total("cost_usd") === "number"
-          ? "$" + total("cost_usd").toFixed(5)
-          : "unknown") +
-        "</p><small>Captured-page replay times exclude network retrieval. A dashboard refresh consumes zero model calls. " +
+        " saved pages reused · " +
+        errors +
+        " failed runs</p><p>" +
         (snapshot
-          ? "No provider calls in this capture."
-          : "Daily Gemini reservations " +
-            (d.budget.gemini || 0) +
-            "/30. Firecrawl disabled.") +
-        "</small></div>"
+          ? "Rules checked these 50 pages. See Models for the separate Gemini test."
+          : demo
+            ? "All activity is simulated. No API calls."
+            : "Daily Gemini reservations · " + (d.budget.gemini || 0) + "/30") +
+        "</p></details>"
       );
     }
     function queue() {
@@ -683,7 +1854,10 @@
       let a = rows.find((r) => r.id === sel) || rows[0];
       if (a) sel = a.id;
       return (
-        '<h1>Prospect review</h1><div class=line><select aria-label="Filter accounts" onchange="filter=this.value;render()">' +
+        "<div class=paths>" +
+        pathButton(0) +
+        pathButton(1) +
+        '</div><div class=line><select aria-label="Filter accounts"  onchange="filter=this.value;render()">' +
         [
           "All",
           "Pending",
@@ -696,10 +1870,12 @@
         ]
           .map(
             (k) =>
-              "<option " +
+              '<option value="' +
+              k +
+              '" ' +
               (k === filter ? "selected" : "") +
               ">" +
-              k +
+              statusName(k) +
               "</option>",
           )
           .join("") +
@@ -707,8 +1883,8 @@
         rows.length +
         " accounts · " +
         (snapshot
-          ? "Click a record to inspect the evidence"
-          : d.outbox + " drafts in local outbox") +
+          ? "Choose an account to see its source"
+          : d.outbox + " saved drafts") +
         '</small></div><div class=queue><div class="card list">' +
         rows
           .map((x) =>
@@ -735,18 +1911,26 @@
         esc(a.company) +
         "</h2>" +
         tag(a.action || a.state || "Pending") +
-        '</div><a rel=noreferrer target=_blank href="' +
-        esc(a.url) +
-        '">' +
-        esc(a.domain) +
-        " ↗</a>" +
+        "</div>" +
+        (demo
+          ? "<small>Practice account · " + esc(a.industry) + "</small>"
+          : '<a rel=noreferrer target=_blank href="' +
+            esc(a.url) +
+            '">' +
+            esc(a.domain) +
+            " ↗</a>") +
+        nextStep(a) +
         (!a.action ? controls([a.id]) : "") +
         (!a.run_id
           ? "<p>Ready for first run.</p>"
-          : "<div class=strip><b>" +
+          : "<div class=strip><b>Account fit · " +
             a.score +
             "/100 · " +
-            esc(a.reason) +
+            esc(
+              a.reason === "Confirm return method"
+                ? "How is the form returned?"
+                : a.reason,
+            ) +
             "</b><br>" +
             esc(a.evidence || "No source excerpt") +
             (snapshot && a.evidence ? " …" : "") +
@@ -760,7 +1944,7 @@
             (a.reference
               ? "<h3>Why this account?</h3><p>" + esc(a.reference) + "</p>"
               : "") +
-            "<details><summary>Source links · up to four examples</summary>" +
+            "<details><summary>View source links</summary>" +
             (a.samples
               .map(
                 (l) =>
@@ -770,17 +1954,18 @@
                   esc(l.label || l.kind) +
                   "</a></p>",
               )
-              .join("") || "No links retained for display.") +
+              .join("") || "No source links saved.") +
             "</details>" +
-            "<h3>Suggested buyer · " +
-            esc(a.persona || "Unassigned") +
+            "<h3>Suggested contact · " +
+            esc(a.persona || "Role unknown") +
             "</h3>" +
+            "<small>What we know about this purchase</small><br>" +
             Object.entries(b)
               .map(([k, v]) => "<b>" + esc(k) + "</b> " + esc(v) + "<br>")
               .join("") +
             (a.body
               ? "<h3>" +
-                (a.mode === "rules" ? "Rule-based draft" : "Model draft") +
+                (a.mode === "rules" ? "Email template" : "Draft email") +
                 "</h3><p>" +
                 esc(a.body) +
                 "</p><small>" +
@@ -788,9 +1973,9 @@
                 "</small>"
               : "") +
             (snapshot
-              ? "<p class=strip>Captured run · Decisions and new research are available in the local console.</p>"
+              ? "<p class=strip>Read only. Turn on Demo mode to practice with sample accounts.</p>"
               : review(a) + activity(a)) +
-            "<details><summary>Execution trace</summary><small>" +
+            "<details><summary>How this result was produced</summary><small>" +
             esc(a.run_id) +
             "</small>" +
             d.trace
@@ -813,18 +1998,35 @@
             "</details>")
       );
     }
+    function issueName(x) {
+      return (
+        {
+          "Wrong persona": "Wrong person",
+          "Weak pain point": "Unclear need",
+          "Bad ICP fit": "Poor account fit",
+          "Scrape failure": "Couldn’t read the page",
+          Permissions: "Access problem",
+        }[x] || x
+      );
+    }
     function review(a) {
       return (
-        "<h3>Human review</h3><small>Check account fit, role ownership, source support, problem relevance, value, next question and brevity. Hold any unverifiable claim.</small><br>" +
+        (a.action
+          ? "<h3>Decision saved</h3>"
+          : a.state === "Disqualified"
+            ? "<h3>Outside the criteria</h3><small>Reject this account or ask for a second opinion.</small><br>"
+            : a.state === "Hold"
+              ? "<h3>Resolve the hold</h3><small>Save a note, escalate the issue or reject the account. Approval is blocked.</small><br>"
+              : "<h3>Your decision</h3><small>Approve to save a draft. Reject to stop here. Escalate to ask for help.</small><br>") +
         (a.action
           ? "<p>" +
-            esc(a.action) +
+            esc(statusName(a.action)) +
             " · " +
-            esc(a.tag) +
+            esc(issueName(a.tag)) +
             " " +
             esc(a.note) +
             "</p>"
-          : '<select id=tag aria-label="Reason"><option value="">Choose reason</option>' +
+          : '<select id=tag aria-label="Reason"><option value="">Why reject or escalate?</option>' +
             [
               "Wrong persona",
               "Unsupported claim",
@@ -834,10 +2036,13 @@
               "Permissions",
               "Other",
             ]
-              .map((x) => "<option>" + x + "</option>")
+              .map(
+                (x) =>
+                  '<option value="' + x + '">' + issueName(x) + "</option>",
+              )
               .join("") +
             "</select>") +
-        '<textarea id=note maxlength=600 placeholder="Review or rep feedback">' +
+        '<textarea id=note maxlength=600 placeholder="What should the next reviewer know?">' +
         esc(a.feedback || "") +
         "</textarea><div class=actions>" +
         (a.action
@@ -862,13 +2067,20 @@
     function experiments() {
       const pct = (v) => (v == null ? "—" : (v * 100).toFixed(1) + "%");
       return (
-        "<h1>Is the shorter shortlist better?</h1><p>Rule evaluation · 30 development pages and 20 reserved pages. Reference labels describe a research opportunity on the selected page. They do not establish demand.</p>" +
-        ["holdout", "tune"]
+        (demo
+          ? "<p>These rules use 30 sample accounts. Changing models won’t change these scores.</p>"
+          : "<p>I built the rules on 30 pages and checked them on 20 more. A good match is worth researching.</p>") +
+        "<details class=card><summary>What do these scores mean?</summary><p><b>Precision</b> · Of the accounts we picked, how many were good matches?</p><p><b>Recall</b> · Of all good matches, how many did we find?</p><p><b>Characters</b> · How much text the rules kept. See Models for token counts.</p></details>" +
+        (demo ? ["demo"] : ["holdout", "tune"])
           .map(
             (s) =>
               '<section class="card wide"><h2>' +
-              (s === "holdout" ? "Reserved pages" : "Development pages") +
-              "</h2><table><tr><th>Version</th><th>Correct picks</th><th>False picks</th><th>Missed</th><th>Precision</th><th>Recall</th><th>Context chars</th></tr>" +
+              (demo
+                ? "Synthetic examples"
+                : s === "holdout"
+                  ? "20 test pages"
+                  : "30 pages used to build the rules") +
+              "</h2><table><tr><th>Version</th><th>Good matches</th><th>Poor matches</th><th>Missed</th><th>Precision</th><th>Recall</th><th>Characters</th></tr>" +
               d.benchmark
                 .filter((b) => b.split === s)
                 .map(
@@ -893,103 +2105,124 @@
               "</table></section>",
           )
           .join("<br>") +
-        "<div class=strip>Filtering reduces available context. Characters are a proxy, not billed tokens. Versions 1.2 and 1.3 add controls without an additional measured accuracy gain.</div><h2>Rule changelog</h2>" +
-        d.versions
-          .map(
-            (v) =>
-              "<p><b>" + esc(v.version) + "</b> " + esc(v.description) + "</p>",
-          )
-          .join("") +
-        "<p>Use a fresh independently labeled sample before expanding. No contact or email quality score is inferred from these metrics.</p>"
+        (demo
+          ? "<div class=strip>The stricter rule drops seven poor matches and misses two good ones. Check a few holds before adopting it.</div>"
+          : "<div class=strip>On the 20 test pages, the tighter rules removed eight poor matches and missed one good match. Later changes kept the same results.</div><h2>What changed</h2>" +
+            d.versions
+              .map(
+                (v) =>
+                  "<p><b>" +
+                  esc(v.version) +
+                  "</b> " +
+                  esc(
+                    {
+                      "v1.0": "Flag any PDF or relevant link.",
+                      "v1.1": "Look for a manual step in the instructions.",
+                      "v1.2":
+                        "Skip outdated forms and keep only relevant text.",
+                      "v1.3":
+                        "Reuse verified results for 30 days if the page stays the same.",
+                    }[v.version] || v.description,
+                  ) +
+                  "</p>",
+              )
+              .join("") +
+            "<p>Next step · Ask another reviewer to check new pages. This test only measures account selection.</p>")
       );
     }
     function weekly() {
       if (snapshot) {
-        return `<div class="cap">Pilot archive · December 2026</div>
-          <h1>Weekly operations brief</h1>
-          <p>This example comes from a local review. The public dashboard has no access to private activity logs.</p>
+        return `<div class="cap">December 2026</div>
+
+          <p>These are saved examples. Turn on Demo mode to build a practice report.</p>
           <div class="two">
             <section class="card">
               <h2>Legal Services NYC</h2>
               <span class="tag amber">Escalated</span>
-              <p>The source loaded on the first pass. A later check returned an HTTP error, so I held the account. No draft went out.</p>
-              <p><b>Next step</b> · Verify the URL and access conditions before another attempt. The cause is still unknown.</p>
+              <p>The page opened once, then failed to load. I paused outreach.</p>
+              <p><b>Next step</b> · Check the link and confirm the page is public before trying again.</p>
               <a href="https://github.com/richardndx/ai-gtm-operations/blob/main/docs/weekly.png" target="_blank" rel="noopener">View the original weekly brief</a>
             </section>
             <section class="card">
               <h2>Draft quality</h2>
-              <span class="tag">Separate Gemini pilot</span>
+              <span class="tag">Gemini pilot</span>
               <p>Three of four drafts passed automated review. All four needed edits. One recommended a portal the prospect already had.</p>
-              <p><b>Question for the rep</b> · When a prospect already has a portal, which exceptions are worth asking about?</p>
+              <p><b>Question for the rep</b> · Which tasks still require paperwork when a portal is available?</p>
               <a href="https://github.com/richardndx/ai-gtm-operations/blob/main/docs/evaluation-results.md#outreach-quality-review" target="_blank" rel="noopener">Read the four draft reviews</a>
             </section>
           </div>`;
       }
-      const n = d.accounts.filter(
-        (a) => a.stamp && Date.now() - Date.parse(a.stamp) < 604800000,
-      ).length;
       const tags = {};
       d.week.forEach((x) => {
-        if (x.tag) tags[x.tag] = (tags[x.tag] || 0) + 1;
+        if (x.tag) tags[issueName(x.tag)] = (tags[issueName(x.tag)] || 0) + 1;
       });
       const top = Object.entries(tags)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 3);
       const blocked = d.accounts.filter((a) => a.state === "Hold" && !a.action);
       const notes = d.week.filter((x) => x.action === "Escalate" || x.feedback);
-      const body = [
-        "WEEKLY 1:1  /  GTM OPERATIONS",
-        "Latest run within seven days: " +
-            n +
-            " accounts. Today: " +
-            (d.budget.account || 0) +
-            " / 10 maximum runs.",
-        "Reviewed this week: " +
-          d.week.length +
-          ". Approved for local outbox: " +
-          d.week.filter((x) => x.action === "Approve").length +
-          ".",
-        "Holds awaiting review: " +
-          blocked.length +
-          ". Extraction errors: " +
-          blocked.filter((x) => x.reason.startsWith("Extraction")).length +
-          ".",
-        weeklyCounts(),
-        "Top tagged reasons: " +
-          (top.map((x) => x.join(" · ")).join(", ") ||
-            "No tagged decisions yet."),
-        "Controls: manual-channel check, retired-form holdout rule and unchanged-evidence cache.",
-        "Open escalations and rep feedback",
-        ...notes.map(
-          (x) =>
-            x.company +
-            " / " +
-            x.action +
-            " / " +
-            x.note +
-            " " +
-            (x.feedback || ""),
-        ),
-        "Coaching request: Does an optional paper path merit outreach when a digital channel already exists? Verify process ownership first.",
-        "Next test: review missed submission variants with a second reviewer before changing the rubric.",
-      ].join("\n\n");
-      return (
-        "<h1>Weekly operations brief</h1><section class=card><pre id=memo>" +
-        esc(body) +
-        "</pre>" +
-        button("Print or save PDF", "window.print()") +
-        "</section>"
-      );
+      const total = (fn) => d.ledger.reduce((sum, r) => sum + fn(r), 0);
+      const activity = measures
+        .map((name, i) => {
+          const days = d.ledger.filter((r) => r.targets[i] != null);
+          const goal = days.reduce((n, r) => n + r.targets[i], 0);
+          const progress = days.reduce((n, r) => n + r.counts[i], 0);
+          return (
+            "<p><b>" +
+            name +
+            " · " +
+            total((r) => r.counts[i]) +
+            " logged</b><br><small>" +
+            (days.length
+              ? progress +
+                " of " +
+                goal +
+                " on " +
+                days.length +
+                " days with targets"
+              : "No target set") +
+            "</small></p>"
+          );
+        })
+        .join("");
+      return `<div id=memo><div class=cap>${demo ? "PRACTICE REPORT · SYNTHETIC DATA" : "Last 7 days · UTC"}</div>
+      <div class=two><section class=card><h2>Activity this week</h2>${activity}</section>
+      <section class=card><h2>Replies and meetings</h2>${Object.keys(
+        d.ledger[0].outcomes,
+      )
+        .map(
+          (k) =>
+            "<p>" +
+            esc(k) +
+            " · " +
+            total((r) => r.outcomes[k]) +
+            " logged</p>",
+        )
+        .join("")}
+      <small>Approving a draft does not count as sending it.</small></section>
+      <section class=card><h2>Review decisions</h2><p>${d.week.length} decisions · ${d.week.filter((x) => x.action === "Approve").length} approved</p><h3>Most common issues</h3>${top.map(([k, v]) => "<p>" + esc(k) + " · " + v + "</p>").join("") || "No issues tagged."}
+      ${button("View current holds (" + blocked.length + ")", "filter='Hold';go(1)", "plain")}</section>
+      <section class=card><h2>Escalations and feedback</h2>${notes.map((x) => "<p><b>" + esc(x.company) + "</b><br>" + esc([issueName(x.tag), x.note, x.feedback].filter(Boolean).join(" · ") || x.action) + "</p>").join("") || "No escalations or feedback this week."}</section></div>
+      <p><b>Ask the sales team</b> · When a portal already exists, which manual steps are worth asking about?</p></div>${button("Print or save PDF", "window.print()")}`;
     }
     function render() {
-      $("mode").textContent = snapshot
-        ? "Public evidence · Read only"
-        : "Local console · SQLite";
+      $("toggle").setAttribute("aria-checked", String(demo));
+      $("practice").innerHTML = demo
+        ? "<strong>Synthetic data · No API calls or emails</strong>" +
+          button("Reset demo", "resetDemo()", "plain")
+        : "";
+      $("mode").textContent = demo
+        ? "Practice workspace"
+        : snapshot
+          ? "Saved results · Read only"
+          : "Local workspace";
       $("nav").innerHTML = labels
         .map((l, i) => button(l, "go(" + i + ")", tab === i ? "current" : ""))
         .join("");
       const pos = document.querySelector(".list")?.scrollTop || 0;
-      $("body").innerHTML = [overview, queue, experiments, weekly][tab]();
+      $("nav").children[tab].setAttribute("aria-current", "page");
+      $("body").innerHTML =
+        intro() + [overview, queue, modelLab, experiments, weekly][tab]();
       const list = document.querySelector(".list");
       if (list) {
         list.scrollTop = pos;

@@ -4,6 +4,8 @@
 
 Fieldwork helps a sales team decide which accounts to research, which messages need another look and when to pause outreach. I built it to see how much of that work I could automate without losing sight of what a prospect actually said on their website.
 
+Turn on **Demo mode** to review sample drafts, check why an account is on hold and compare simulated models. Practice stays in your browser and uses no API credits.
+
 [![Fieldwork dashboard showing 19 accounts ready for review, 10 on hold and 21 disqualified](docs/overview.png)](https://richardndx.github.io/ai-gtm-operations/)
 
 The public dashboard shows a read-only snapshot of [50 organizations](domains.csv). The separate Gemini pilot covered eight accounts. No emails were sent.
