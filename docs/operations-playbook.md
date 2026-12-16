@@ -103,7 +103,7 @@ For each pilot, shadow one workflow, identify the owner and trigger, agree a bas
 |---|---|---|
 | Recurring operations and reporting | Daily goals, run traces, CSV, tagged decisions, seven-day brief | Local operator actions, no team production SLA |
 | Targeting and personalization | 50 public records, rule comparison, source-linked review and draft | Company evidence and suggested roles, no verified decision-maker list |
-| Troubleshooting and iteration | Real HTTP failure, tested holds, duplicate and schema checks | Provider calls tested with controlled responses |
+| Troubleshooting and iteration | Real HTTP failure, tested holds, duplicate and schema checks | [Live research and buyer checks](evaluation-results.md#stanford-buyer-check). Writer and critic tested with controlled responses. |
 | CRM and spreadsheets | Local activity history, event IDs, spreadsheet export | No Salesforce or HubSpot deployment |
 | Prospecting and coaching | Specific opening, objection paths, BANT questions and handoff criteria | Practice material, no completed enterprise calls or quota history |
 | Sales, Marketing, CS, Partnerships and RevOps | Proposed workflow interviews, controls and measures | No stakeholder sign-off or deployed cross-team agents |

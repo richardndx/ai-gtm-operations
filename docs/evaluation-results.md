@@ -27,11 +27,25 @@ For a future comparison, freeze fresh documents and obtain independent labels fi
 
 ## Stanford buyer check
 
-On December 16, 2026, both paths used the same Stanford Health Care records page, verified by matching content hashes. The rules path proposed a health information management director and generated a template for review. The Gemini 3.1 Flash-Lite path reused cached research and buyer responses. The buyer response was `Unknown`, so the workflow held the account before writing or critiquing copy.
+**Live Gemini 3.1 Flash-Lite run · December 16, 2026, 21:25:09 UTC**
+
+The local comparison log recorded two successful provider calls.
+
+| Stage | Input tokens | Output tokens | Stage time |
+|---|---:|---:|---:|
+| Research | 815 | 46 | 1,599.9 ms |
+| Buyer | 66 | 48 | 936.5 ms |
+| **Total** | **881** | **94** | **2,536.4 ms** |
+
+At [Google’s standard text rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite), the paid equivalent was **$0.00036125** for the two stages, calculated as `(881 × $0.25 + 94 × $1.50) / 1,000,000`. The log does not establish a billed charge. Timing excludes page acquisition. Neither the writer nor the critic ran, so a complete draft would require a separate measurement.
+
+**Cached replay · 21:25:54 UTC**
+
+In the replay, both paths used the same Stanford Health Care records page, verified by matching content hashes. The rules path proposed a health information management director and generated a template for review. The Gemini 3.1 Flash-Lite path reused cached research and buyer responses. The buyer response was `Unknown`, so the workflow held the account before writing or critiquing copy.
 
 **Operator decision.** Keep the account under consideration and verify who owns paper release requests before drafting. The current “Wrong Persona” tag also covers an unknown owner. This case shows why a reviewer should distinguish missing evidence from a confirmed mismatch.
 
-The replay made zero new provider calls and consumed zero new model tokens. The 0.2 ms research and 0.0 ms buyer timings measure rounded local cache lookups. The replay cannot establish original inference cost, latency, or comparative writing quality.
+The replay made zero new provider calls and consumed zero new model tokens. The 0.2 ms research and 0.0 ms buyer timings measure rounded local cache lookups. This check demonstrates that the workflow stops when the buyer is unknown. It leaves comparative writing quality untested.
 
 To inspect prior non-cached attempts on a Mac from the project root, run this read-only query. Each comparison replaces the JSON summary while the local database retains stage history.
 
