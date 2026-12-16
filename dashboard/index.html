@@ -423,6 +423,126 @@
             button("Refresh dashboard", "update()") +
             "</div>";
     }
+    const measures = [
+      "Accounts researched",
+      "Contacts validated",
+      "First touches sent",
+      "Follow-ups completed",
+    ];
+    function ledger() {
+      const row = d.ledger[0];
+      return (
+        "<details class=card open><summary>Activity vs. target · " +
+        row.day +
+        " UTC</summary><small>Research counts unique fresh captures. Record verified external activity on approved prospects. An approval never counts as a send.</small><div class=wide><table><tr><th>Measure</th><th>Logged</th><th>Daily target</th><th>Remaining</th></tr>" +
+        measures
+          .map(
+            (label, i) =>
+              "<tr><td>" +
+              label +
+              "</td><td>" +
+              row.counts[i] +
+              '</td><td><input type=number min=0 style="width:72px" aria-label="' +
+              label +
+              '" id=g' +
+              i +
+              ' value="' +
+              (row.targets[i] ?? "") +
+              '"></td><td>' +
+              (row.targets[i] == null
+                ? "Unset"
+                : Math.max(0, row.targets[i] - row.counts[i])) +
+              "</td></tr>",
+          )
+          .join("") +
+        "</table></div><div class=actions>" +
+        button("Save targets", "saveTargets()") +
+        ' <a href="/activity.csv">Download 7-day CSV</a></div></details>'
+      );
+    }
+    function saveTargets() {
+      const v = measures.map((_, i) => $("g" + i).valueAsNumber);
+      if (!v.every((n) => Number.isInteger(n) && n >= 0) || v[0] > 10) {
+        $("msg").textContent =
+          "Enter all four whole-number goals. Research has a ten-run ceiling.";
+        return;
+      }
+      update("goals", {
+        research: v[0],
+        validated: v[1],
+        sent: v[2],
+        followup: v[3],
+      });
+    }
+    function activity(a) {
+      if (a.action !== "Approve") return "";
+      const events = d.events.filter((x) => x.run_id === a.run_id),
+        kinds = events.map((x) => x.kind);
+      const next = kinds.includes("Sent")
+        ? "Follow-up"
+        : kinds.includes("Validated")
+          ? "Sent"
+          : "Validated";
+      return (
+        "<h3>External activity log</h3><small>Log only completed work with a unique CRM event ID. No names or emails. Recording an event never contacts a prospect.</small>" +
+        events
+          .map(
+            (x) =>
+              "<p>" +
+              esc(x.kind) +
+              " · " +
+              esc(x.reference) +
+              " · " +
+              esc(x.stamp) +
+              "</p>",
+          )
+          .join("") +
+        (kinds.includes("Stop")
+          ? "<b>Stopped</b>"
+          : '<div class=actions><select id=kind aria-label="Completed event"><option>' +
+            next +
+            '</option><option>Stop</option></select><input id=ref aria-label="Evidence reference" placeholder="CRM event ID">' +
+            button("Record event", "recordEvent()") +
+            "</div>")
+      );
+    }
+    function recordEvent() {
+      const reference = $("ref").value.trim();
+      if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{2,79}$/.test(reference)) {
+        $("msg").textContent =
+          "Provide a unique event reference (3–80 characters).";
+        return;
+      }
+      update("activity", {
+        run_id: d.accounts.find((x) => x.id === sel).run_id,
+        kind: $("kind").value,
+        reference,
+      });
+    }
+    function weeklyCounts() {
+      return measures
+        .map((name, i) => {
+          const actual = d.ledger.reduce((s, x) => s + x.counts[i], 0);
+          const targetDays = d.ledger.filter((x) => x.targets[i] !== null);
+          const total = targetDays.reduce((s, x) => s + x.targets[i], 0);
+          return (
+            name +
+            " · " +
+            actual +
+            " logged over 7 UTC days · " +
+            (targetDays.length
+              ? targetDays.reduce((s, x) => s + x.counts[i], 0) +
+                " / " +
+                total +
+                " on " +
+                targetDays.length +
+                " days with targets"
+              : "no targets set")
+          );
+        })
+        .join("\n");
+    }
+
     function overview() {
       const done = d.accounts.filter((x) => x.state && x.state !== "Running"),
         n = done.length;
@@ -471,7 +591,8 @@
         "</div>" +
         (snapshot
           ? ""
-          : "<div class=strip>Seven days · " +
+          : ledger() +
+            "<div class=strip>Seven days · " +
             approved +
             " approved / " +
             human.length +
@@ -658,7 +779,7 @@
               : "") +
             (snapshot
               ? "<p class=strip>Captured run · Decisions and new research are available in the local console.</p>"
-              : review(a)) +
+              : review(a) + activity(a)) +
             "<details><summary>Execution trace</summary><small>" +
             esc(a.run_id) +
             "</small>" +
@@ -804,6 +925,7 @@
           ". Extraction errors: " +
           blocked.filter((x) => x.reason.startsWith("Extraction")).length +
           ".",
+        ...(snapshot ? [] : [weeklyCounts()]),
         "Top tagged reasons: " +
           (top.map((x) => x.join(" · ")).join(", ") ||
             "No tagged decisions yet."),

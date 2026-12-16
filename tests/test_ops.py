@@ -161,3 +161,76 @@ class Ops(unittest.TestCase):
             ).status_code,
             409,
         )
+
+    def test_activity_sequence(self):
+        rid = core.process(1, imported=self.page)
+
+        def event(kind, ref):
+            return self.client.post(
+                "/activity", json={"run_id": rid, "kind": kind, "reference": ref}
+            ).status_code
+
+        self.assertEqual(event("Validated", "TEST-1"), 409)
+        self.client.post("/decision", json={"run_id": rid, "action": "Approve"})
+        self.assertEqual(event("Sent", "TEST-2"), 409)
+        self.assertEqual(event("Validated", "TEST-1"), 200)
+        self.assertEqual(event("Follow-up", "TEST-3"), 409)
+        self.assertEqual(event("Sent", "TEST-2"), 200)
+        self.assertEqual(event("Follow-up", "TEST-2"), 409)
+        self.assertEqual(event("Follow-up", "TEST-3"), 200)
+        self.assertEqual(event("Stop", "TEST-4"), 200)
+        self.assertEqual(event("Follow-up", "TEST-5"), 409)
+        self.assertEqual(api.snapshot()["ledger"][0]["counts"], [1, 1, 1, 1])
+        self.assertEqual(api.snapshot(True)["events"], [])
+        self.assertNotIn("TEST-", self.client.get("/activity.csv").text)
+
+    def test_goals_and_csv(self):
+        goals = {"research": 3, "validated": 2, "sent": 1, "followup": 1}
+        self.assertEqual(self.client.post("/goals", json=goals).status_code, 200)
+        self.assertEqual(api.snapshot()["ledger"][0]["targets"], [3, 2, 1, 1])
+        self.assertIn(
+            "accounts_researched,0,3,3", self.client.get("/activity.csv").text
+        )
+        self.assertEqual(
+            self.client.post("/goals", json={**goals, "research": 11}).status_code, 422
+        )
+
+    def test_malformed_model_holds(self):
+        import httpx
+
+        reply = httpx.Response(
+            200,
+            request=httpx.Request("POST", "https://example.org"),
+            json={"candidates": [{"content": {"parts": [{"text": "bad json"}]}}]},
+        )
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test"}),
+            patch.object(models.httpx, "post", return_value=reply),
+        ):
+            rid = core.process(1, "gemini", imported=self.page)
+            self.assertEqual(api.snapshot()["accounts"][0]["state"], "Hold")
+            self.assertEqual(
+                self.client.post(
+                    "/decision", json={"run_id": rid, "action": "Approve"}
+                ).status_code,
+                409,
+            )
+
+    def test_unsupported_quote_stops_before_writer(self):
+        import httpx
+
+        content = json.dumps(
+            {"quote": "Invented customer need", "hypothesis": "What happened?"}
+        )
+        reply = httpx.Response(
+            200,
+            request=httpx.Request("POST", "https://example.org"),
+            json={"candidates": [{"content": {"parts": [{"text": content}]}}]},
+        )
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test"}),
+            patch.object(models.httpx, "post", return_value=reply) as mock,
+        ):
+            core.process(1, "gemini", imported=self.page)
+            self.assertEqual(mock.call_count, 1)
+            self.assertEqual(api.snapshot()["accounts"][0]["state"], "Hold")

@@ -6,10 +6,11 @@ from threading import Lock
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .activity import Activity, Goals, ledger, record, spreadsheet
 from .core import ROOT, db, init, now, process, seeds
 
 gate = Lock()
@@ -85,6 +86,8 @@ def snapshot(public=False):
             ]
         return {
             "accounts": accounts,
+            "ledger": [] if public else ledger(c),
+            "events": [] if public else rows("SELECT * FROM activities ORDER BY rowid"),
             "trace": report,
             "benchmark": bench,
             "gemini": not public
@@ -218,6 +221,33 @@ def outbox():
                 "SELECT company,body,stamp FROM outbox JOIN accounts USING(id)"
             )
         ]
+
+
+@app.post("/activity")
+def activity(item: Activity):
+    with db() as c:
+        record(c, item)
+    return {"saved": True}
+
+
+@app.post("/goals")
+def save_goals(g: Goals):
+    with db() as c:
+        c.execute(
+            "INSERT OR REPLACE INTO goals VALUES(?,?,?,?,?)",
+            (now()[:10], g.research, g.validated, g.sent, g.followup),
+        )
+    return {"saved": True}
+
+
+@app.get("/activity.csv")
+def download_activity():
+    with db() as c:
+        return Response(
+            spreadsheet(c),
+            media_type="text/csv",
+            headers={"Content-Disposition": "attachment; filename=weekly-activity.csv"},
+        )
 
 
 def export():

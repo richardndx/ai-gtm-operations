@@ -12,3 +12,16 @@ CREATE TABLE IF NOT EXISTS experiment_runs(version TEXT,split TEXT,metrics TEXT,
 CREATE TABLE IF NOT EXISTS feedback(run_id TEXT PRIMARY KEY REFERENCES runs, note TEXT);
 CREATE TABLE IF NOT EXISTS budget(stamp TEXT,run_id TEXT,unit TEXT,amount INTEGER);
 CREATE TABLE IF NOT EXISTS model_cache(key TEXT PRIMARY KEY,stamp TEXT,result TEXT);
+CREATE TABLE IF NOT EXISTS activities(
+    reference TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL REFERENCES runs,
+    kind TEXT NOT NULL CHECK(kind IN ('Validated','Sent','Follow-up','Stop')),
+    stamp TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS goals(
+    day TEXT PRIMARY KEY,
+    research INTEGER NOT NULL,
+    validated INTEGER NOT NULL,
+    sent INTEGER NOT NULL,
+    followup INTEGER NOT NULL
+);
