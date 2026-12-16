@@ -64,3 +64,18 @@ On December 16, four of ten planned organizations reached the research stage. BE
 Seven successful Gemini calls consumed 2,065 input and 324 output tokens with no cache hits. The total recorded time across provider stages was 22.69 seconds, excluding extraction and pauses. At the rates above the paid equivalent was about $0.001 for these four partial paths. No writer or critic ran. There were no drafts or sends.
 
 **Correction and retest.** Separate an unknown owner from a conflicting role. Supply a short verified context window for functional role assessment. A plausible department still requires contact validation. Compare continuous quotes after normalizing whitespace and hold unmatched quotes without stopping unrelated accounts. Offline regression tests cover both cases. The remaining six accounts will use the revised logic and should be reported separately.
+
+## Outreach quality review
+
+The second report retains the first four results and adds four different organizations. The eight accounts used 22 live Gemini calls, 4,820 input tokens and 1,167 output tokens. There were no cache hits. The paid equivalent was about $0.003. Four accounts reached writing. Three reached human review. No email was sent by the application.
+
+The second group used the revised buyer prompt. Since the accounts changed too, these results cannot isolate the effect of the prompt. The original evaluator saw only the selected quote, leaving it easy to miss alternatives elsewhere on the page.
+
+| Account | Original decision | Review finding | Better opening question |
+|---|---|---|---|
+| [UCLA](https://registrar.ucla.edu/forms) | Review | The draft assumed students submit handwritten forms. The page offers that option alongside interactive forms. | When students fill out a form online and then print it, how do they know which office should receive it? |
+| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and suggested a portal despite the MyChart option. | When someone follows up on a faxed request through MyChart, how does your team check whether it arrived? |
+| [Sutter Health](https://www.sutterhealth.org/patient-resources/records-planning/request-medical-records) | Review | The draft proposed an identity portal without checking an existing online request and ID upload option. | How do you confirm receipt for patients who choose mail over the online request form? |
+| [NewYork-Presbyterian](https://www.nyp.org/patients-visitors/medical-records) | Hold | The 84-word draft exceeded the 75-word limit and assumed manual data entry. | Do staff use the same queue for paper requests and requests submitted through Connect? |
+
+**Offline replay.** I added checks for repeated sentences, question count, possible overstatements and portal pitches where the source mentions a digital option. The screen flagged all four saved drafts against captured source text, including the three previously passed to review. These are reasons for human inspection. The checks were designed using these examples, so performance on new accounts remains unmeasured. The revised writer and critic prompts still need a live run.

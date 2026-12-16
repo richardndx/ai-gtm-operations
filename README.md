@@ -58,7 +58,7 @@ Legal Services NYC loaded during the first check. A later request returned an HT
 | [Reserved-page comparison](docs/evaluation-results.md) | Precision rose from 6/14 to 5/5. Recall fell from 6/6 to 5/6. Small, project-labeled sample. |
 | [Second pass on ten shortlisted accounts](evaluation/pilot.csv) | Ten sources rechecked, ten drafts awaiting review. No outreach sent. |
 | Context filtering | 197,984 to 61,892 characters. Actual token savings remain unmeasured. |
-| [Automated tests](tests/test_ops.py) | 22 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
+| [Automated tests](tests/test_ops.py) | 23 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
 | Browser checks | Opened the capture at desktop and mobile widths. Tested the live batch, local approval, escalation, goals and weekly totals in Chromium. |
 
 These checks cover research and routing. They do not measure response rates, meetings, sales or actual Gemini quality. The [operations evidence map](docs/operations-playbook.md#what-the-work-demonstrates) distinguishes working controls from proposed field exercises.
@@ -94,7 +94,7 @@ The first two commands run offline. The third makes ten public requests and writ
 
 ## Ten-account Gemini pilot on macOS
 
-[First four live accounts](docs/evaluation-results.md#partial-pilot) · Seven successful requests, three unresolved owners and one validation hold. No drafts reached review.
+[Eight-account checkpoint](docs/evaluation-results.md#outreach-quality-review) · 22 successful calls produced four drafts. Three passed automated review. All four needed edits on closer inspection.
 
 Run `python batch.py` in the activated project environment with the dashboard stopped. The pilot uses ten previously shortlisted organizations, excluding Stanford. It reads public sources and saves drafts for local review. No messaging service is connected. Keep the same local.db across sessions so completed work stays recorded.
 

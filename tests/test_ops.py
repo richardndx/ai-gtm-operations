@@ -296,3 +296,31 @@ class Ops(unittest.TestCase):
         self.assertEqual(result["reason"], "Buyer unverified")
         self.assertEqual(result["state"], "Hold")
         self.assertIsNone(result["body"])
+
+    def test_copy_screen(self):
+        check = models.copy_issue
+        self.assertEqual(
+            check("What happens next? Try this. What happens next? Try this.", ""),
+            "Repeated sentence",
+        )
+        self.assertIn(
+            "digital option",
+            check(
+                "How does that work? Consider implementing a secure digital portal.",
+                "Log in to MyChart",
+            ),
+        )
+        self.assertIn(
+            "mandatory",
+            check(
+                "The current workflow requires paper. Who handles it?",
+                "Paper is optional.",
+            ),
+        )
+        self.assertEqual(
+            check(
+                "Your page lists a mail option. How do you confirm receipt? I can share a checklist.",
+                "Request online or by mail.",
+            ),
+            "",
+        )
