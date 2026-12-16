@@ -20,7 +20,16 @@ class Goals(BaseModel):
 
 class Activity(BaseModel):
     run_id: str
-    kind: Literal["Validated", "Sent", "Follow-up", "Stop"]
+    kind: Literal[
+        "Validated",
+        "Sent",
+        "Follow-up",
+        "Stop",
+        "Reply",
+        "Meeting booked",
+        "Meeting held",
+        "Opportunity",
+    ]
     reference: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{2,79}$")
 
 
@@ -34,24 +43,36 @@ def record(c, item):
             409, "Approve a supported draft before recording external activity"
         )
     if c.execute(
-        "SELECT 1 FROM activities WHERE reference=?", (item.reference,)
+        "SELECT 1 FROM history WHERE reference=?", (item.reference,)
     ).fetchone():
         raise HTTPException(409, "Reference already recorded")
     prior = {
         row[0]
-        for row in c.execute(
-            "SELECT kind FROM activities WHERE run_id=?", (item.run_id,)
-        )
+        for row in c.execute("SELECT kind FROM history WHERE run_id=?", (item.run_id,))
     }
     if "Stop" in prior:
         raise HTTPException(409, "Sequence stopped")
-    required = {"Sent": "Validated", "Follow-up": "Sent"}.get(item.kind)
+    required = {
+        "Sent": "Validated",
+        "Follow-up": "Sent",
+        "Reply": "Sent",
+        "Meeting booked": "Sent",
+        "Meeting held": "Meeting booked",
+        "Opportunity": "Meeting held",
+    }.get(item.kind)
     if required and required not in prior:
         raise HTTPException(409, "Missing earlier event: " + required)
     if item.kind in prior and item.kind != "Follow-up":
         raise HTTPException(409, "Already logged")
+    if item.kind == "Follow-up" and prior.intersection({"Reply", "Meeting booked"}):
+        raise HTTPException(409, "Sequence paused for personal follow-through")
+    sql = (
+        "INSERT INTO activities VALUES(?,?,?,?)"
+        if item.kind in {"Validated", "Sent", "Follow-up", "Stop"}
+        else "INSERT INTO outcomes VALUES(?,?,?,?)"
+    )
     c.execute(
-        "INSERT INTO activities VALUES(?,?,?,?)",
+        sql,
         (item.reference, item.run_id, item.kind, now()),
     )
 
@@ -71,7 +92,7 @@ def ledger(c):
         ).fetchone()[0]
         events = dict(
             c.execute(
-                "SELECT kind,count(*) FROM activities WHERE substr(stamp,1,10)=? GROUP BY kind",
+                "SELECT kind,count(*) FROM history WHERE substr(stamp,1,10)=? GROUP BY kind",
                 (day,),
             )
         )
@@ -80,6 +101,10 @@ def ledger(c):
                 "day": day,
                 "counts": [n]
                 + [events.get(k, 0) for k in ["Validated", "Sent", "Follow-up"]],
+                "outcomes": {
+                    k: events.get(k, 0)
+                    for k in ("Reply", "Meeting booked", "Meeting held", "Opportunity")
+                },
                 "targets": list(targets) if targets else [None] * 4,
             }
         )
@@ -103,4 +128,6 @@ def spreadsheet(c):
             strict=True,
         ):
             out.writerow([row["day"], k, n, t, "" if t is None else max(0, t - n)])
+        for kind, count in row["outcomes"].items():
+            out.writerow([row["day"], kind.lower().replace(" ", "_"), count, "", ""])
     return buf.getvalue()

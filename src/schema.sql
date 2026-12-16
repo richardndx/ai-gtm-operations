@@ -25,3 +25,11 @@ CREATE TABLE IF NOT EXISTS goals(
     sent INTEGER NOT NULL,
     followup INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS outcomes(
+    reference TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL REFERENCES runs,
+    kind TEXT NOT NULL CHECK(kind IN ('Reply','Meeting booked','Meeting held','Opportunity')),
+    stamp TEXT NOT NULL,
+    UNIQUE(run_id,kind)
+);
+CREATE VIEW IF NOT EXISTS history AS SELECT * FROM activities UNION ALL SELECT * FROM outcomes;

@@ -4,9 +4,9 @@
 
 On 20 reserved pages, the broad rule shortlisted 14 accounts. Requiring more evidence cut that list to five. **Eight false picks dropped out, along with one relevant account.** I would use the narrower list for first review and have someone check the holds before ruling accounts out.
 
-[Read-only dashboard](index.html) (download and open locally) · [Source records](domains.csv) · [Run locally](#run-it) · [Sales playbook](docs/operations-playbook.md) · [Test results](docs/evaluation-results.md)
+**[Open the interactive dashboard](https://richardndx.github.io/ai-gtm-operations/)** · [10 outreach drafts](docs/outreach.md) · [Source records](domains.csv) · [Run locally](#run-it) · [Sales playbook](docs/operations-playbook.md) · [Test results](docs/evaluation-results.md)
 
-Save the HTML file and open it in a browser. For live research and decisions, run the local app. The captured results use Python rules and draft templates. The optional Gemini path has controlled-response tests and still needs a live provider run.
+The public dashboard is a read-only snapshot. Select an account to inspect its evidence, then open Experiments to compare rules. For live research and decisions, run the local app. The captured results use Python rules and draft templates. The optional Gemini path has controlled-response tests and still needs a live provider run.
 
 ![Source review and account routing for the 50-page capture](docs/overview.png)
 
@@ -56,8 +56,9 @@ Legal Services NYC loaded during the first check. A later request returned an HT
 | [Source capture](evaluation/extraction.csv) | 50 selected pages. 19 review, 10 hold, 21 disqualified on available evidence. |
 | [First ten](evaluation/first-ten.csv) and [repeat check](evaluation/network-recheck.csv) | 10/10 initial captures. 9/10 on repeat. |
 | [Reserved-page comparison](docs/evaluation-results.md) | Precision rose from 6/14 to 5/5. Recall fell from 6/6 to 5/6. Small, project-labeled sample. |
+| [Second pass on ten shortlisted accounts](evaluation/pilot.csv) | Ten sources rechecked, ten drafts awaiting review. No outreach sent. |
 | Context filtering | 197,984 to 61,892 characters. Actual token savings remain unmeasured. |
-| [Automated tests](tests/test_ops.py) | 14 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
+| [Automated tests](tests/test_ops.py) | 16 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
 | Browser checks | Opened the capture at desktop and mobile widths. Tested the live batch, local approval, escalation, goals and weekly totals in Chromium. |
 
 These checks cover research and routing. They do not measure response rates, meetings, sales or actual Gemini quality. The [operations evidence map](docs/operations-playbook.md#what-the-work-demonstrates) distinguishes working controls from proposed field exercises.
@@ -76,6 +77,8 @@ python -m src.api
 Open http://127.0.0.1:8765 and choose **Run 3 prospects**. Inspect the source in **Prospects**, review the evidence and open **Weekly 1:1**. The default path makes public web requests without paid model or Firecrawl calls.
 
 ![Local review of a held contractor account](docs/live.png)
+
+**One-account comparison** · Run `python -m src.compare` from the project environment. The hidden prompt accepts a local Gemini key. The script compares the same Stanford page across both paths and saves `private/comparison.json`. It makes up to four provider requests, which may incur charges. Check the stage statuses for errors and cache hits before reporting live results. The comparison uses a separate local database and quota ledger.
 
 **Optional model run** · Stop the server and run `python -m src.enable` in the same environment. Enter a key only into the hidden local prompt. Use Gemini on an undecided eligible record. Confirm billing and data-sharing settings first. Never publish local.db, notes, credentials or raw page captures.
 

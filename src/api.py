@@ -87,7 +87,7 @@ def snapshot(public=False):
         return {
             "accounts": accounts,
             "ledger": [] if public else ledger(c),
-            "events": [] if public else rows("SELECT * FROM activities ORDER BY rowid"),
+            "events": [] if public else rows("SELECT * FROM history ORDER BY stamp"),
             "trace": report,
             "benchmark": bench,
             "gemini": not public

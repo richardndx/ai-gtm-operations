@@ -162,6 +162,54 @@ class Ops(unittest.TestCase):
             409,
         )
 
+    def test_reply_and_meeting_evidence(self):
+        rid = core.process(1, imported=self.page)
+        self.client.post("/decision", json={"run_id": rid, "action": "Approve"})
+        for i, (kind, status) in enumerate(
+            [
+                ("Reply", 409),
+                ("Validated", 200),
+                ("Sent", 200),
+                ("Meeting held", 409),
+                ("Reply", 200),
+                ("Follow-up", 409),
+                ("Meeting booked", 200),
+                ("Meeting held", 200),
+                ("Opportunity", 200),
+                ("Opportunity", 409),
+            ]
+        ):
+            response = self.client.post(
+                "/activity",
+                json={"run_id": rid, "kind": kind, "reference": f"event-{i}"},
+            )
+            self.assertEqual(response.status_code, status)
+        self.assertIn("meeting_held,1,", self.client.get("/activity.csv").text)
+        self.assertEqual(api.snapshot(True)["events"], [])
+        self.assertEqual(api.snapshot()["ledger"][0]["outcomes"]["Reply"], 1)
+
+    def test_compare_shared_evidence(self):
+        from src.compare import compare
+
+        with (
+            patch.object(core, "fetch", return_value=self.page),
+            patch.object(
+                models,
+                "enrich",
+                return_value=(
+                    "source",
+                    "buyer",
+                    "unknown",
+                    "What happens next?",
+                    "review",
+                    True,
+                ),
+            ),
+        ):
+            result = compare()
+        self.assertEqual(result["rules"]["hash"], result["gemini"]["hash"])
+        self.assertEqual(result["successful_provider_calls"], 0)
+
     def test_activity_sequence(self):
         rid = core.process(1, imported=self.page)
 

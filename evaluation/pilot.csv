@@ -1,0 +1,11 @@
+account_id,company,captured_utc,source,page_sha256,route,draft_status
+1,Stanford Health Care,2026-12-16T21:10:39+00:00,https://stanfordhealthcare.org/for-patients-visitors/medical-records.html,20fd0c6a64fc89ea714ea3836eacc610b3883d466716b6b81eb85cbbe3cc18d3,Review,Pending review
+6,UCLA Health,2026-12-16T21:10:44+00:00,https://www.uclahealth.org/patient-resources/medical-records,5789e3d7d1026403113eb65f429d80afcdfdb85cd5496c1e73b5f668cb9523a0,Review,Pending review
+9,BECU,2026-12-16T21:10:48+00:00,https://www.becu.org/support/forms,54f07cbffba7b94dca7ffcf901a3a12ff700f103022f93e4882b6e2184e21892,Review,Pending review
+11,Cleveland Clinic,2026-12-16T21:10:52+00:00,https://my.clevelandclinic.org/patients/information/medical-records,45583c6945e21e65d5a169b1f1f700f166e01b3dd9ba333dd9abd54ad66da71d,Review,Pending review
+15,UC San Diego,2026-12-16T21:10:55+00:00,https://students.ucsd.edu/my-tritonlink/forms/,3a64969ed04b9c4b53290798ea96d8bfc0a0c5c194b17d965504cc391012f087,Review,Pending review
+16,Houston Methodist,2026-12-16T21:10:59+00:00,https://www.houstonmethodist.org/for-patients/patient-resources/medical-records/,3c38359a0ff4e38b7eb5ec4057247da4a13881a7c05a71ced28de00de1804d09,Review,Pending review
+21,Sutter Health,2026-12-16T21:11:02+00:00,https://www.sutterhealth.org/patient-resources/records-planning/request-medical-records,cb17791705f2ae6391d28e792188ac7e354b71ff30045668861c64f739f6c6a2,Review,Pending review
+25,UCLA,2026-12-16T21:11:05+00:00,https://registrar.ucla.edu/forms,41005b7c35042fe3aeb5f2b6b62fdce7a800085715ff91c568e848fdce36ab26,Review,Pending review
+26,NewYork-Presbyterian,2026-12-16T21:11:10+00:00,https://www.nyp.org/patients-visitors/medical-records,fc032cb4891542360038b489b46d23e010459e914977847e0d378b6e8a17a49f,Review,Pending review
+31,UCSF Health,2026-12-16T21:11:13+00:00,https://www.ucsfhealth.org/patients-visitors/medical-records,e517b66600b32d9e0568cfcc26eb8a386e6d853b0213068110a3c3694b5a7711,Review,Pending review
