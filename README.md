@@ -6,7 +6,7 @@ On 20 reserved pages, the broad rule shortlisted 14 accounts. Requiring more evi
 
 **[Open the interactive dashboard](https://richardndx.github.io/ai-gtm-operations/)** · [10 outreach drafts](docs/outreach.md) · [Source records](domains.csv) · [Run locally](#run-it) · [Sales playbook](docs/operations-playbook.md) · [Test results](docs/evaluation-results.md)
 
-The public dashboard is a read-only snapshot. Select an account to inspect its evidence, then open Experiments to compare rules. For live research and decisions, run the local app. The captured results use Python rules and draft templates. The optional Gemini path has controlled-response tests and still needs a live provider run.
+The public dashboard is a read-only snapshot. Select an account to inspect its evidence, then open Experiments to compare rules. For live research and decisions, run the local app. The captured results use Python rules and draft templates. In a [Stanford comparison](docs/evaluation-results.md#stanford-buyer-check), the template suggested a records director. The cached Gemini result left the buyer unknown and stopped drafting.
 
 ![Source review and account routing for the 50-page capture](docs/overview.png)
 

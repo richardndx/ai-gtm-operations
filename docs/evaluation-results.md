@@ -24,3 +24,21 @@ v1.0 accepts any candidate link. v1.1 requires relevant workflow language and ma
 Across 50 pages 197,984 cleaned characters became 61,892 candidate evidence characters, a 68.7% decrease. This measures text length only. Billing depends on the tokenizer, prompts, schemas, output and retries. The captured review used zero model requests. Model quality, reviewer approval rate on verified leads and cost per correctly qualified approval remain unmeasured.
 
 For a future comparison, freeze fresh documents and obtain independent labels first. Blind reviewers to variant. Grade account fit, persona ownership, evidence support, problem relevance, value, clarity and next question. Record reviewer agreement and abstentions. Compare actual total model spend divided by correctly qualified, approved unique accounts. A zero denominator means unavailable. A final commercial pilot would require permission and measured held meetings or wins.
+
+## Stanford buyer check
+
+On December 16, 2026, both paths used the same Stanford Health Care records page, verified by matching content hashes. The rules path proposed a health information management director and generated a template for review. The Gemini 3.1 Flash-Lite path reused cached research and buyer responses. The buyer response was `Unknown`, so the workflow held the account before writing or critiquing copy.
+
+**Operator decision.** Keep the account under consideration and verify who owns paper release requests before drafting. The current “Wrong Persona” tag also covers an unknown owner. This case shows why a reviewer should distinguish missing evidence from a confirmed mismatch.
+
+The replay made zero new provider calls and consumed zero new model tokens. The 0.2 ms research and 0.0 ms buyer timings measure rounded local cache lookups. The replay cannot establish original inference cost, latency, or comparative writing quality.
+
+To inspect prior non-cached attempts on a Mac from the project root, run this read-only query. Each comparison replaces the JSON summary while the local database retains stage history.
+
+```sh
+sqlite3 -readonly -header -column private/comparison.db "
+SELECT stamp, agent_name, status, input_tokens, output_tokens, agent_runs.latency_ms
+FROM agent_runs JOIN runs USING(run_id)
+WHERE mode='gemini' AND agent_name IN ('Research','Buyer','Copy','QA')
+AND status!='cache' ORDER BY runs.rowid, agent_runs.rowid"
+```
