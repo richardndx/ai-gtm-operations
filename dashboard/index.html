@@ -1904,6 +1904,14 @@
         "</section></div>"
       );
     }
+    function scoreNote(a) {
+      if (!a.score && a.state === "Hold") return "<p>Scoring couldn’t finish. Check the hold reason before retrying.</p>";
+      return `<p>${demo ? "Sample score · Higher scores mean" : "Higher scores mean"} stronger evidence of manual paperwork on this page.</p>
+        <details><summary>What does the score mean?</summary>
+        <p><b>75–100</b> · Review the draft<br><b>50–74</b> · Check missing details<br><b>Below 50</b> · Disqualify</p>
+        <p>${demo ? "Demo scores are simulated." : "The rules start at 20 points. A relevant process adds 25, a manual step adds 35, a PDF link adds 10 and more than one line mentioning a manual step adds 10. Retired or unrelated processes are capped at 45."}</p>
+        <p>A buyer or draft issue can still put an account on hold. The score doesn’t predict a sale.</p></details>`;
+    }
     function detail(a) {
       const b = JSON.parse(a.bant || "{}");
       return (
@@ -1924,14 +1932,14 @@
         (!a.run_id
           ? "<p>Ready for first run.</p>"
           : "<div class=strip><b>Account fit · " +
-            a.score +
-            "/100 · " +
+            (!a.score && a.state === "Hold" ? "Unscored" : a.score + "/100") +
+            "</b>" + scoreNote(a) + "<p><b>" +
             esc(
               a.reason === "Confirm return method"
                 ? "How is the form returned?"
                 : a.reason,
             ) +
-            "</b><br>" +
+            "</b></p>" +
             esc(a.evidence || "No source excerpt") +
             (snapshot && a.evidence ? " …" : "") +
             "</div><small>" +
