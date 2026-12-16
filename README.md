@@ -58,7 +58,7 @@ Legal Services NYC loaded during the first check. A later request returned an HT
 | [Reserved-page comparison](docs/evaluation-results.md) | Precision rose from 6/14 to 5/5. Recall fell from 6/6 to 5/6. Small, project-labeled sample. |
 | [Second pass on ten shortlisted accounts](evaluation/pilot.csv) | Ten sources rechecked, ten drafts awaiting review. No outreach sent. |
 | Context filtering | 197,984 to 61,892 characters. Actual token savings remain unmeasured. |
-| [Automated tests](tests/test_ops.py) | 20 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
+| [Automated tests](tests/test_ops.py) | 22 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
 | Browser checks | Opened the capture at desktop and mobile widths. Tested the live batch, local approval, escalation, goals and weekly totals in Chromium. |
 
 These checks cover research and routing. They do not measure response rates, meetings, sales or actual Gemini quality. The [operations evidence map](docs/operations-playbook.md#what-the-work-demonstrates) distinguishes working controls from proposed field exercises.
@@ -94,10 +94,12 @@ The first two commands run offline. The third makes ten public requests and writ
 
 ## Ten-account Gemini pilot on macOS
 
+[First four live accounts](docs/evaluation-results.md#partial-pilot) · Seven successful requests, three unresolved owners and one validation hold. No drafts reached review.
+
 Run `python batch.py` in the activated project environment with the dashboard stopped. The pilot uses ten previously shortlisted organizations, excluding Stanford. It reads public sources and saves drafts for local review. No messaging service is connected. Keep the same local.db across sessions so completed work stays recorded.
 
 - The pilot reserves room for four model calls before starting an account, allows up to 24 calls per UTC day and runs each of the ten accounts at most once. It shares dashboard counters, including the ten-account limit. The separate Stanford comparison uses its own counters. These controls do not guarantee a dollar limit.
-- A 65-second pause separates accounts. Provider and model validation errors stop the session. Inspect the last result before continuing. Failed or interrupted accounts stay marked to prevent duplicate spend.
+- A 65-second pause separates accounts. Unmatched quotes hold only that account. Provider and schema errors stop the session. Inspect the last result before continuing. Failed or interrupted accounts stay marked to prevent duplicate spend.
 - For automatic continuation after a local daily limit, install `python -m pip install keyring` and run `python batch.py --schedule`. Keep Terminal open. It starts now, then waits until 9 AM local time the next day if necessary. This mode saves a credential in the macOS login Keychain under Fieldwork Gemini pilot and removes it on normal exit. If the process is killed, remove the entry in Keychain Access. The schedule does not survive a restart or recover automatically from provider errors.
 - Run `python batch.py --report` to regenerate `private/batch.json` without calling Gemini. Review the file locally before sharing. No API key is included.
 

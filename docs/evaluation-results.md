@@ -43,7 +43,7 @@ At [Google’s standard text rates](https://ai.google.dev/gemini-api/docs/pricin
 
 In the replay, both paths used the same Stanford Health Care records page, verified by matching content hashes. The rules path proposed a health information management director and generated a template for review. The Gemini 3.1 Flash-Lite path reused cached research and buyer responses. The buyer response was `Unknown`, so the workflow held the account before writing or critiquing copy.
 
-**Operator decision.** Keep the account under consideration and verify who owns paper release requests before drafting. The current “Wrong Persona” tag also covers an unknown owner. This case shows why a reviewer should distinguish missing evidence from a confirmed mismatch.
+**Operator decision.** Keep the account under consideration and verify who owns paper release requests before drafting. The original “Wrong Persona” tag also covers an unknown owner. This case shows why a reviewer should distinguish missing evidence from a confirmed mismatch.
 
 The replay made zero new provider calls and consumed zero new model tokens. The 0.2 ms research and 0.0 ms buyer timings measure rounded local cache lookups. This check demonstrates that the workflow stops when the buyer is unknown. It leaves comparative writing quality untested.
 
@@ -56,3 +56,11 @@ FROM agent_runs JOIN runs USING(run_id)
 WHERE mode='gemini' AND agent_name IN ('Research','Buyer','Copy','QA')
 AND status!='cache' ORDER BY runs.rowid, agent_runs.rowid"
 ```
+
+## Partial pilot
+
+On December 16, four of ten planned organizations reached the research stage. BECU, UC San Diego and UCLA Health each returned an unknown buyer. Houston Methodist stopped after research with a ValueError before buyer assessment. The original validator required an exact quote match. The report did not include the rejected model quote, so the precise discrepancy is unknown.
+
+Seven successful Gemini calls consumed 2,065 input and 324 output tokens with no cache hits. The total recorded time across provider stages was 22.69 seconds, excluding extraction and pauses. At the rates above the paid equivalent was about $0.001 for these four partial paths. No writer or critic ran. There were no drafts or sends.
+
+**Correction and retest.** Separate an unknown owner from a conflicting role. Supply a short verified context window for functional role assessment. A plausible department still requires contact validation. Compare continuous quotes after normalizing whitespace and hold unmatched quotes without stopping unrelated accounts. Offline regression tests cover both cases. The remaining six accounts will use the revised logic and should be reported separately.

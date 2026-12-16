@@ -84,3 +84,16 @@ class Pilot(unittest.TestCase):
         self.assertEqual(
             batch.sequence(a, "Approve", events, True)["next"], "Stop outreach"
         )
+
+    def test_bad_quote_does_not_stop_next_account(self):
+        bad = models.Research(quote="Invented requirement", hypothesis="Why now?")
+        with (
+            patch.object(batch, "IDS", (9, 15)),
+            patch.object(models, "ask", return_value=bad) as ask,
+        ):
+            self.assertEqual(batch.run("test", lambda _: None), "complete")
+            self.assertEqual(ask.call_count, 2)
+        for account in batch.export()["accounts"]:
+            self.assertEqual(account["state"], "Hold")
+            self.assertEqual(account["reason"], "Unverified source quote")
+            self.assertFalse(account["body"])

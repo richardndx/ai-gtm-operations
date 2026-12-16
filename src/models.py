@@ -117,15 +117,35 @@ def enrich(c, rid, p, a, ev, role):
         "Quote one exact continuous source phrase about a manual step. Frame need as an open question.",
         {"industry": a["industry"], "evidence": clean},
     )
-    if r.quote not in clean or r.quote not in p.text:
-        raise ValueError("Unverified quote")
+    # Match a continuous span in both sources. Only whitespace may differ.
+    quote = " ".join(r.quote.split())
+    source = " ".join(p.text.split())
+    if (
+        len(quote) < 12
+        or "[removed]" in quote
+        or quote not in " ".join(clean.split())
+        or quote not in source
+    ):
+        return "", "Unknown", "Unconfirmed", "", "Unverified source quote", False
+    start = source.index(quote)
+    context = source[max(0, start - 120) : start + len(quote) + 120]
+    context = re.sub(r"\S+@\S+|(?:\+?\d[\s().-]*){7,}", "[removed]", context)
+    if context not in " ".join(clean.split()):
+        context = quote
     b = ask(
         c,
         rid,
         Buyer,
-        "Select the suggested role verbatim only if responsible for this workflow. Otherwise use Unknown. Explain why.",
-        {"quote": r.quote, "suggested": role},
+        "Assess the suggested department as a potential owner of this specific workflow. Use the suggested role verbatim only if the workflow supports that functional match. Otherwise return Unknown. Explain the link without assuming a verified person or purchasing authority.",
+        {
+            "industry": a["industry"],
+            "quote": quote,
+            "context": context,
+            "suggested": role,
+        },
     )
+    if b.role.casefold() == "unknown":
+        return quote, "Unknown", r.hypothesis, "", "Buyer unverified", False
     if role.casefold() != b.role.casefold():
         return r.quote, b.role, r.hypothesis, "", "Wrong Persona", False
     w = ask(

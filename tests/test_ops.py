@@ -282,3 +282,17 @@ class Ops(unittest.TestCase):
             core.process(1, "gemini", imported=self.page)
             self.assertEqual(mock.call_count, 1)
             self.assertEqual(api.snapshot()["accounts"][0]["state"], "Hold")
+
+    def test_unverified_buyer_and_wrapped_quote(self):
+        research = models.Research(
+            quote="Print the authorization\nand mail it to the records department.",
+            hypothesis="How is this routed?",
+        )
+        buyer = models.Buyer(role="Unknown", why="No clear owner")
+        with patch.object(models, "ask", side_effect=[research, buyer]) as ask:
+            core.process(1, "gemini", imported=self.page)
+        result = api.snapshot()["accounts"][0]
+        self.assertEqual(ask.call_count, 2)
+        self.assertEqual(result["reason"], "Buyer unverified")
+        self.assertEqual(result["state"], "Hold")
+        self.assertIsNone(result["body"])
