@@ -1,57 +1,85 @@
-# Fieldwork · AI GTM operations
+# Fieldwork | Outbound research and AI quality control
 
-**Which accounts warrant a conversation about document automation?** I looked for the point where a customer, student or supplier still has to print, fax, mail or manually return something. A form download alone tells me very little about who needs help.
+**Which organizations deserve a sales conversation about document automation?** I started with 50 public pages from healthcare, construction, legal services, financial services and education. A form library looked like an easy way to find prospects. A contractor’s printable drawings and a university’s retired PDF showed why that shortcut breaks down.
 
-[Open the captured review desk](index.html) · [50 source records and labels](domains.csv) · [Evaluation](docs/evaluation-results.md) · [Interview walkthrough](docs/operations-playbook.md)
+On 20 reserved pages, the broad rule shortlisted 14 accounts. Requiring more evidence cut that list to five. **Eight false picks dropped out, along with one relevant account.** I would use the narrower list for first review and have someone check the holds before ruling accounts out.
 
-Download and open index.html in a browser for the read-only capture. Use the local console below for fresh public requests and persistent decisions. This independent project has no affiliation with the organizations analyzed.
+[Read-only dashboard](index.html) (download and open locally) · [Source records](domains.csv) · [Run locally](#run-it) · [Sales playbook](docs/operations-playbook.md) · [Test results](docs/evaluation-results.md)
 
-![Overview of measured routing results](docs/overview.png)
+Save the HTML file and open it in a browser. For live research and decisions, run the local app. The captured results use Python rules and draft templates. The optional Gemini path has controlled-response tests and still needs a live provider run.
 
-## What I would change in outbound
+![Source review and account routing for the 50-page capture](docs/overview.png)
 
-The broad rule recommended 14 of 20 reserved pages for review. Only six met my working criteria. Requiring a manual step reduced the shortlist to five. All five matched the reference labels. One relevant page was missed.
+## Three decisions a rep can use
 
-| Decision | Example | Next step |
+| Account and public evidence | Decision | Next question |
 |---|---|---|
-| Explore | [Stanford Health Care](https://stanfordhealthcare.org/for-patients-visitors/medical-records.html) describes paper and online options. | Ask a records operations lead how a signed paper request reaches the same queue as a digital one. |
-| Hold | [Clark Construction](https://www.clarkconstruction.com/business-with-us/suppliers) describes a supplier portal. | Identify a specific exception before suggesting another tool. |
-| Review a miss | [University of Florida](https://registrar.ufl.edu/forms) supports document upload and a mail alternative. | Test additional wording for mailed submissions on a new sample. |
+| [Stanford Health Care](https://stanfordhealthcare.org/for-patients-visitors/medical-records.html) describes paper and online records requests. | **Research further.** Check who owns the release process. | How do staff confirm that paper and online requests reach the same queue? |
+| [Clark Construction](https://www.clarkconstruction.com/business-with-us/suppliers) describes a supplier portal. | **Hold.** A generic pitch for digital forms ignores their current tool. | Does an exception still require someone to collect documents outside the portal? |
+| [University of Florida](https://registrar.ufl.edu/forms) accepts uploaded forms and offers a mail option. | **Investigate a miss.** The rule did not recognize “mailed.” | Would adding that variant also flag unrelated mailing addresses? |
 
-**Recommendation.** Use the tighter rule to prioritize research. Review borderline accounts before dismissing them. A public page cannot tell us whether the process costs time, who has authority, or whether an organization wants to buy.
+The product hypothesis is that forms, document generation or signatures might simplify a manual handoff. A buyer has to confirm the problem. The [outbound guide](docs/operations-playbook.md) follows one account from a first email through objections, discovery, follow-up and a decision about a sales handoff.
 
-## Run the live console
+## How I designed it
 
-**Windows** · Extract the ZIP and double-click **start_windows.cmd**. Use Python 3.12 with the Windows launcher installed. The first run installs dependencies into a local virtual environment. Keep the terminal open. If the tab does not open, visit http://127.0.0.1:8765.
+1. **Start with evidence.** Save the page URL, capture time and hash. Extract readable text and identify document links without downloading the documents.
+2. **Decide where to spend attention.** Python scores observable signals. Weak records stop. Uncertain ones go on hold. Stronger records get a suggested role and draft for review.
+3. **Bound the model’s job.** Optional Gemini stages select a source quote, evaluate the role, write copy and critique it. Each handoff has a schema. A quote missing from the source blocks the draft.
+4. **Keep a person accountable.** The reviewer can approve locally, reject with a tag, escalate or record feedback. Approval creates one local outbox entry. External activity requires a separate operator record.
+5. **Close the loop.** Track daily goals, export seven days of activity to a spreadsheet and bring the top failure reasons, open questions and rep feedback to a weekly review.
 
-**Terminal alternative** · From the repository root, use Python 3.12 in a virtual environment.
+| Design choice | Benefit | Trade-off |
+|---|---|---|
+| Plain Python and SQLite | Inspect one decision from source to outbox on a laptop | One operator and one server process |
+| Rules before inference | Reproducible scoring and fewer opportunities for unnecessary calls | Wording variations can hide good accounts |
+| Short evidence windows and 30-day caches | Less repeated work | Context and recent changes can be missed |
+| Manual approval and activity references | A saved draft cannot inflate send counts | Delivery and buyer identity require external verification |
+
+[Scoring, API boundaries and cost controls](docs/architecture-and-decisions.md)
+
+## What happens when something fails?
+
+Legal Services NYC loaded during the first check. A later request returned an HTTP error. The console held the account, blocked approval and recorded the escalation in the [weekly brief](docs/weekly.png). The cause of the HTTP error remains unknown. Verify the URL and access conditions before retrying.
+
+| Risk | System behavior | Operator action |
+|---|---|---|
+| Missing text or failed request | Hold with an error trace | Verify the public source and retry before a final disposition |
+| Unsupported quote, model rejection or malformed response | Stop or hold the record | Compare the source and rubric, then tag or escalate |
+| Duplicate or superseded approval | Refuse the write | Refresh and review the newest run |
+| Missing permission or questionable targeting | Operator holds or escalates | Ask RevOps or the campaign owner before proceeding |
+| Request budget exhausted | Refuse the batch or hold the affected model stage | Check reservations and wait for reset |
+
+## Does it work?
+
+| Check | Observed result |
+|---|---|
+| [Source capture](evaluation/extraction.csv) | 50 selected pages. 19 review, 10 hold, 21 disqualified on available evidence. |
+| [First ten](evaluation/first-ten.csv) and [repeat check](evaluation/network-recheck.csv) | 10/10 initial captures. 9/10 on repeat. |
+| [Reserved-page comparison](docs/evaluation-results.md) | Precision rose from 6/14 to 5/5. Recall fell from 6/6 to 5/6. Small, project-labeled sample. |
+| Context filtering | 197,984 to 61,892 characters. Actual token savings remain unmeasured. |
+| [Automated tests](tests/test_ops.py) | 14 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
+| Browser checks | Opened the capture at desktop and mobile widths. Tested the live batch, local approval, escalation, goals and weekly totals in Chromium. |
+
+These checks cover research and routing. They do not measure response rates, meetings, sales or actual Gemini quality. The [operations evidence map](docs/operations-playbook.md#what-the-work-demonstrates) distinguishes working controls from proposed field exercises.
+
+## Run it
+
+**Windows** · [Download the source ZIP](https://github.com/richardndx/ai-gtm-operations/archive/refs/heads/main.zip), extract it and open **start_windows.cmd** with Python 3.12 and the Windows launcher installed. First use installs the dependencies locally.
+
+**Terminal** · In a Python 3.12 virtual environment at the repository root, run
 
 ```sh
 python -m pip install -r requirements.txt
 python -m src.api
 ```
 
-1. Click **Run 3 prospects**. The first batch checks Stanford Health Care, Turner Construction and Legal Services NYC. On a fresh database the app makes real HTTPS requests.
-2. Open **Prospects**. Check the source, evidence, role hypothesis, BANT fields and execution trace. Approve only a supported draft. Rejection and escalation require a tag. Visit /outbox to inspect local approvals.
-3. Open **Weekly 1:1**. Check tagged failures, rep notes and unresolved cases. Print or save the brief. No contact is made.
-4. Refresh the dashboard without re-running research. Select **Refresh source** only when a fresh public request is needed. A completed decision locks that account in this local database.
+Open http://127.0.0.1:8765 and choose **Run 3 prospects**. Inspect the source in **Prospects**, review the evidence and open **Weekly 1:1**. The default path makes public web requests without paid model or Firecrawl calls.
 
-**Optional Gemini** · Stop the default server. From the extracted directory on Windows, run `.venv\Scripts\python.exe -m src.enable`. On other platforms use `python -m src.enable` inside the environment. Enter the key only into the local hidden prompt. Open the console and select Gemini on an undecided eligible record. Check your project billing first. The default path has no AI or Firecrawl fees. The optional model receives filtered public text and can incur charges. It has contract tests but was not run with a provider key for this release.
+![Local review of a held contractor account](docs/live.png)
 
-## How the work is split
+**Optional model run** · Stop the server and run `python -m src.enable` in the same environment. Enter a key only into the hidden local prompt. Use Gemini on an undecided eligible record. Confirm billing and data-sharing settings first. Never publish local.db, notes, credentials or raw page captures.
 
-HTTPX and BeautifulSoup capture public HTML. Python evaluates source evidence. Weak cases stop before inference. For eligible accounts, the operator can use a template or enable four structured Gemini calls for evidence, role assessment, writing and critique. SQLite stores traces and human decisions. FastAPI serves a local-only interface.
-
-I kept scoring, duplicate checks and reporting in Python and SQL because I want to explain individual holds to a rep and avoid spending tokens on calculations. [Architecture and decisions](docs/architecture-and-decisions.md)
-
-![Live local review of a held account](docs/live.png)
-
-## Evidence and verification
-
-- 50 organizations in five sectors. 19 shortlisted, 10 held, 21 disqualified on available evidence. The captured desk uses rules and templates throughout.
-- [First ten checks](evaluation/first-ten.csv) and [repeat network checks](evaluation/network-recheck.csv). One later HTTP error was held and escalated in the local console.
-- The 30/20 partition is exploratory. Labels are analyst judgments. Nobody at these organizations confirmed need or purchase authority. No campaign performance, conversion lift, token savings or cost per qualified sale is claimed.
-- Experiments show the packaged comparison until all 50 pages are available for a local rerun. Live results can change as public sites change.
+**Reproduce the checks**
 
 ```sh
 python -m unittest discover -s tests -v
@@ -59,4 +87,4 @@ python evaluation/run_benchmark.py
 python -m src.check
 ```
 
-The first two commands are offline. The third independently checks the first ten roster pages over HTTPS and writes private/latest.csv. For all 50 current cached pages use `python evaluation/run_benchmark.py --local`. Use one server process. Keep local.db, keys, reviewer notes and unredacted page captures private.
+The first two commands run offline. The third makes ten public requests and writes private/latest.csv. Experiments use packaged predictions until you run `python evaluation/run_benchmark.py --local` with all 50 pages cached. A changed live source may produce a different result.
