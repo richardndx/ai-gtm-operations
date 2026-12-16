@@ -74,7 +74,7 @@ The second group used the revised buyer prompt. Since the accounts changed too, 
 | Account | Original decision | Review finding | Better opening question |
 |---|---|---|---|
 | [UCLA](https://registrar.ucla.edu/forms) | Review | The draft assumed students submit handwritten forms. The page offers that option alongside interactive forms. | When students fill out a form online and then print it, how do they know which office should receive it? |
-| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and suggested a portal despite the MyChart option. | When someone follows up on a faxed request through MyChart, how does your team check whether it arrived? |
+| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and suggested a portal despite the MyChart option. | When someone follows up in MyChart about a faxed request, how does your team check whether it arrived? |
 | [Sutter Health](https://www.sutterhealth.org/patient-resources/records-planning/request-medical-records) | Review | The draft proposed an identity portal without checking an existing online request and ID upload option. | How do you confirm receipt for patients who choose mail over the online request form? |
 | [NewYork-Presbyterian](https://www.nyp.org/patients-visitors/medical-records) | Hold | The 84-word draft exceeded the 75-word limit and assumed manual data entry. | Do staff use the same queue for paper requests and requests submitted through Connect? |
 

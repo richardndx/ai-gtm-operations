@@ -8,7 +8,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from evaluation.run_benchmark import metrics
-from src import api, core, models, retest
+from src import api, core, drafting, models
 from src.extract import extract
 
 
@@ -298,7 +298,7 @@ class Ops(unittest.TestCase):
         self.assertIsNone(result["body"])
 
     def test_copy_screen(self):
-        check = retest.copy_issue
+        check = drafting.copy_issue
         self.assertEqual(
             check("What happens next? Try this. What happens next? Try this.", ""),
             "Repeated sentence",

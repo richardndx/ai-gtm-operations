@@ -44,7 +44,7 @@ Suggested owner · Account servicing operations lead
 
 **Revised**
 
-BECU lets members sign forms online or bring a signed PDF to a branch. I can map how a branch employee might check whether an online submission already exists. Would you be open to comparing that map with your process for 15 minutes next week?
+BECU lets members sign forms online or bring a signed PDF to a branch. Could I send a one-page example of how a branch employee could check for an existing submission before opening a second request?
 
 <details><summary>Before editing</summary>
 
@@ -60,7 +60,7 @@ Suggested owner · Health information management director
 
 **Revised**
 
-Your records page lists MyChart alongside fax and mail. I’m interested in how staff connect a follow-up in MyChart to a request that arrived by fax. Could you point me to the person who manages those requests?
+Your records page lists MyChart alongside fax and mail. When someone follows up in MyChart about a faxed request, how does your team check whether it arrived?
 
 <details><summary>Before editing</summary>
 
@@ -84,7 +84,7 @@ Suggested owner · Health information management director
 
 **Revised**
 
-Your DocuSign process starts with a hospital selection. The paper route gives patients several ways to return a form. Could we spend 15 minutes next week walking through how one paper request reaches the right location?
+Your DocuSign process starts with a hospital selection. The paper route gives patients several ways to return a form. Would it help if I sent a side-by-side sketch of how a request reaches the right hospital through each route?
 
 <details><summary>Before editing</summary>
 

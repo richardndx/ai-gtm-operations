@@ -479,11 +479,17 @@
       if (a.action !== "Approve") return "";
       const events = d.events.filter((x) => x.run_id === a.run_id),
         kinds = events.map((x) => x.kind);
-      const next = kinds.includes("Sent")
-        ? "Follow-up"
-        : kinds.includes("Validated")
-          ? "Sent"
-          : "Validated";
+      const options = [];
+      if (!kinds.includes("Sent")) {
+        options.push(kinds.includes("Validated") ? "Sent" : "Validated");
+      } else {
+        if (!kinds.includes("Reply") && !kinds.includes("Meeting booked")) options.push("Follow-up");
+        if (!kinds.includes("Reply")) options.push("Reply");
+        if (!kinds.includes("Meeting booked")) options.push("Meeting booked");
+        else if (!kinds.includes("Meeting held")) options.push("Meeting held");
+        else if (!kinds.includes("Opportunity")) options.push("Opportunity");
+      }
+      options.push("Stop");
       return (
         "<h3>External activity log</h3><small>Log only completed work with a unique CRM event ID. No names or emails. Recording an event never contacts a prospect.</small>" +
         events
@@ -501,8 +507,8 @@
         (kinds.includes("Stop")
           ? "<b>Stopped</b>"
           : '<div class=actions><select id=kind aria-label="Completed event"><option>' +
-            next +
-            '</option><option>Stop</option></select><input id=ref aria-label="Evidence reference" placeholder="CRM event ID">' +
+            options.join("</option><option>") +
+            '</option></select><input id=ref aria-label="Evidence reference" placeholder="CRM event ID">' +
             button("Record event", "recordEvent()") +
             "</div>")
       );
@@ -521,6 +527,9 @@
       });
     }
     function weeklyCounts() {
+      const outcomes = Object.keys(d.ledger[0].outcomes).map(k =>
+        k + " · " + d.ledger.reduce((sum, day) => sum + day.outcomes[k], 0) + " logged over 7 UTC days"
+      );
       return measures
         .map((name, i) => {
           const actual = d.ledger.reduce((s, x) => s + x.counts[i], 0);
@@ -541,7 +550,7 @@
               : "no targets set")
           );
         })
-        .join("\n");
+        .concat(outcomes).join("\n");
     }
 
     function overview() {
@@ -569,7 +578,8 @@
       return (
         "<div class=cap>Document automation · Five industries</div><h1>Which accounts deserve a conversation?</h1><p>Look for a specific handoff someone still handles manually. Verify the process owner before contacting anyone.</p>" +
         (snapshot
-          ? "<small>Public-page capture · " +
+          ? '<p><b>Gemini pilot</b> · <a href="https://github.com/richardndx/ai-gtm-operations#the-email-i-would-have-stopped" target="_blank" rel="noopener">Why I stopped a portal pitch to Cleveland Clinic</a></p>' +
+            "<small>Rules and templates · " +
             esc(done[0]?.stamp.slice(0, 10)) +
             " · Read-only results</small>"
           : (list.length
@@ -582,7 +592,7 @@
             "/10 runs today</small>") +
         "<div class=cards>" +
         card("Reviewed by rules", n, "of 50 source pages") +
-        card("Review queue", count("Review"), "drafts awaiting judgment") +
+        card("Review queue", count("Review"), "accounts awaiting review") +
         card("On hold", count("Hold"), "needs more evidence") +
         card(
           "Disqualified",
@@ -614,9 +624,9 @@
             "A paper option coexists with online access. Ask who handles exceptions.",
           ],
           [
-            7,
-            "Clark Construction",
-            "An existing supplier portal weakens a generic digitization pitch.",
+            2,
+            "Turner Construction",
+            "Five PDF links. Check how subcontractors return a completed application.",
           ],
           [
             35,
@@ -895,6 +905,27 @@
       );
     }
     function weekly() {
+      if (snapshot) {
+        return `<div class="cap">Pilot archive · December 2026</div>
+          <h1>Weekly operations brief</h1>
+          <p>This example comes from a local review. The public dashboard has no access to private activity logs.</p>
+          <div class="two">
+            <section class="card">
+              <h2>Legal Services NYC</h2>
+              <span class="tag amber">Escalated</span>
+              <p>The source loaded on the first pass. A later check returned an HTTP error, so I held the account. No draft went out.</p>
+              <p><b>Next step</b> · Verify the URL and access conditions before another attempt. The cause is still unknown.</p>
+              <a href="https://github.com/richardndx/ai-gtm-operations/blob/main/docs/weekly.png" target="_blank" rel="noopener">View the original weekly brief</a>
+            </section>
+            <section class="card">
+              <h2>Draft quality</h2>
+              <span class="tag">Separate Gemini pilot</span>
+              <p>Three of four drafts passed automated review. All four needed edits. One recommended a portal the prospect already had.</p>
+              <p><b>Question for the rep</b> · When a prospect already has a portal, which exceptions are worth asking about?</p>
+              <a href="https://github.com/richardndx/ai-gtm-operations/blob/main/docs/evaluation-results.md#outreach-quality-review" target="_blank" rel="noopener">Read the four draft reviews</a>
+            </section>
+          </div>`;
+      }
       const n = d.accounts.filter(
         (a) => a.stamp && Date.now() - Date.parse(a.stamp) < 604800000,
       ).length;
@@ -909,9 +940,7 @@
       const notes = d.week.filter((x) => x.action === "Escalate" || x.feedback);
       const body = [
         "WEEKLY 1:1  /  GTM OPERATIONS",
-        snapshot
-          ? "Source capture only. No local review history."
-          : "Latest run within seven days: " +
+        "Latest run within seven days: " +
             n +
             " accounts. Today: " +
             (d.budget.account || 0) +
@@ -926,7 +955,7 @@
           ". Extraction errors: " +
           blocked.filter((x) => x.reason.startsWith("Extraction")).length +
           ".",
-        ...(snapshot ? [] : [weeklyCounts()]),
+        weeklyCounts(),
         "Top tagged reasons: " +
           (top.map((x) => x.join(" · ")).join(", ") ||
             "No tagged decisions yet."),
