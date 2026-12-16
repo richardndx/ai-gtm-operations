@@ -6,6 +6,12 @@ The application produced industry templates. I rewrote the openings below around
 
 [Capture log](../evaluation/pilot.csv) · [Qualification and escalation playbook](operations-playbook.md)
 
+## How to read the two lists
+
+These ten editorial examples came from the [source recheck](../evaluation/pilot.csv). Five revisions below give each recipient one specific next step. They are separate from the machine-generated drafts in the [quality review](evaluation-results.md#outreach-quality-review).
+
+The [Gemini roster](../batch.py) substitutes Mount Sinai (41) for Stanford (1) because [Stanford had a separate test](evaluation-results.md#stanford-buyer-check). The other nine accounts overlap. Mount Sinai remains outside the eight-account report.
+
 ## [Stanford Health Care](https://stanfordhealthcare.org/for-patients-visitors/medical-records.html)
 
 Suggested owner · Health information management director
@@ -20,7 +26,15 @@ Suggested owner · Health information management director
 
 **Printed authorizations at UCLA Health**
 
+**Revised**
+
+Your third option for requesting records lets patients print a release authorization. I can sketch a receipt that tells someone whether the signed form arrived and what happens next. Would you like me to send a one-page example for that route?
+
+<details><summary>Before editing</summary>
+
 Your third records request option lets patients print the release authorization. How does someone who takes that route find out whether the form arrived complete? Would a receipt checklist be useful?
+
+</details>
 
 ## [BECU](https://www.becu.org/support/forms)
 
@@ -28,7 +42,15 @@ Suggested owner · Account servicing operations lead
 
 **When a member brings in a signed PDF**
 
+**Revised**
+
+BECU lets members sign forms online or bring a signed PDF to a branch. I can map how a branch employee might check whether an online submission already exists. Would you be open to comparing that map with your process for 15 minutes next week?
+
+<details><summary>Before editing</summary>
+
 BECU offers electronic submission and lets members bring in signed forms. When someone starts online and finishes at a location, who can see the status of that request? I’m looking at how teams handle that handoff.
+
+</details>
 
 ## [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records)
 
@@ -36,7 +58,15 @@ Suggested owner · Health information management director
 
 **Fax and mail requests**
 
+**Revised**
+
+Your records page lists MyChart alongside fax and mail. I’m interested in how staff connect a follow-up in MyChart to a request that arrived by fax. Could you point me to the person who manages those requests?
+
+<details><summary>Before editing</summary>
+
 Cleveland Clinic lists fax and mail for medical records requests. What happens when a signature is missing on a mailed request? I’m interested in how teams resolve that without asking someone to start over.
+
+</details>
 
 ## [UC San Diego](https://students.ucsd.edu/my-tritonlink/forms/)
 
@@ -52,7 +82,15 @@ Suggested owner · Health information management director
 
 **Routing a request to the right hospital**
 
+**Revised**
+
+Your DocuSign process starts with a hospital selection. The paper route gives patients several ways to return a form. Could we spend 15 minutes next week walking through how one paper request reaches the right location?
+
+<details><summary>Before editing</summary>
+
 Houston Methodist lets patients choose a hospital for DocuSign and also accepts printed PDFs. How does the team route a paper form if it lands at a different location? Would it be useful to compare the two paths?
+
+</details>
 
 ## [Sutter Health](https://www.sutterhealth.org/patient-resources/records-planning/request-medical-records)
 
@@ -76,7 +114,15 @@ Suggested owner · Health information management director
 
 **Connect and paper records requests**
 
+**Revised**
+
+Your team accepts requests through Connect and on paper. I can put together a two-column example showing where staff could check receipt and status for each route. Would you like me to send it for review?
+
+<details><summary>Before editing</summary>
+
 Your records page offers Connect and a separate paper submission process. When a patient asks for an update, do staff check the same queue for both? I’d be interested in comparing how the two requests move through review.
+
+</details>
 
 ## [UCSF Health](https://www.ucsfhealth.org/patients-visitors/medical-records)
 

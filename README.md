@@ -1,14 +1,20 @@
 # Fieldwork | Outbound research and AI quality control
 
-**Which organizations deserve a sales conversation about document automation?** I started with 50 public pages from healthcare, construction, legal services, financial services and education. A form library looked like an easy way to find prospects. A contractor’s printable drawings and a university’s retired PDF showed why that shortcut breaks down.
+**[Open the dashboard](https://richardndx.github.io/ai-gtm-operations/)** · [Before and after emails](docs/outreach.md) · [Sales playbook](docs/operations-playbook.md) · [Test results](docs/evaluation-results.md) · [Run locally](#run-it)
 
-On 20 reserved pages, the broad rule shortlisted 14 accounts. Requiring more evidence cut that list to five. **Eight false picks dropped out, along with one relevant account.** I would use the narrower list for first review and have someone check the holds before ruling accounts out.
+A sales rep has ten minutes to prepare for a call. Which account deserves that time, who might own the workflow, and what can the rep ask without assuming the prospect has a problem?
 
-**[Open the interactive dashboard](https://richardndx.github.io/ai-gtm-operations/)** · [10 outreach drafts](docs/outreach.md) · [Source records](domains.csv) · [Run locally](#run-it) · [Sales playbook](docs/operations-playbook.md) · [Test results](docs/evaluation-results.md)
+[![Explore the 50-account research dashboard](docs/overview.png)](https://richardndx.github.io/ai-gtm-operations/)
 
-The public dashboard is a read-only snapshot. Select an account to inspect its evidence, then open Experiments to compare rules. For live research and decisions, run the local app. The captured results use Python rules and draft templates. In a separate [Stanford comparison](docs/evaluation-results.md#stanford-buyer-check), two live Gemini calls used 975 tokens in 2.54 seconds of combined stage time. The rules suggested a records director. On replay, the cached buyer response returned unknown, so the workflow held the account before drafting.
+## What changed after review
 
-![Source review and account routing for the 50-page capture](docs/overview.png)
+**Targeting.** A contractor’s printable drawings triggered the same rule as a signed records request. Requiring evidence of a manual step cut the shortlist from 14 to five on 20 project-labeled pages. Eight false picks dropped out, along with one relevant account. The next review should sample the holds for missed opportunities.
+
+**Messaging.** In a separate [eight-account Gemini run](docs/evaluation-results.md#outreach-quality-review), three of four drafts passed automated review. One recommended a portal to Cleveland Clinic, which already offers MyChart. I added checks for existing digital options, repeated sentences and unsupported claims. Replaying the four drafts flagged all four for editing. The checks still need testing on new accounts.
+
+**First week at Intellistack.** I would sit with an outbound rep and review ten accepted and rejected accounts together. I’d ask which signal earned a conversation, where the wrong person was selected and what the rep rewrote. Then I’d test one approved change on fresh accounts and track rep acceptance, replies and meetings held.
+
+The public dashboard shows a read-only capture of [50 public pages](domains.csv). The target profile is my hypothesis for document automation. Intellistack has not validated it. No outreach was sent. The local app records decisions and follow-ups separately.
 
 ## Three decisions a rep can use
 
@@ -58,7 +64,7 @@ Legal Services NYC loaded during the first check. A later request returned an HT
 | [Reserved-page comparison](docs/evaluation-results.md) | Precision rose from 6/14 to 5/5. Recall fell from 6/6 to 5/6. Small, project-labeled sample. |
 | [Second pass on ten shortlisted accounts](evaluation/pilot.csv) | Ten sources rechecked, ten drafts awaiting review. No outreach sent. |
 | Context filtering | 197,984 to 61,892 characters. Actual token savings remain unmeasured. |
-| [Automated tests](tests/test_ops.py) | 23 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
+| [Automated tests](tests/test_ops.py) | 24 local tests passed, including a malformed model reply, duplicate events and a stale approval. |
 | Browser checks | Opened the capture at desktop and mobile widths. Tested the live batch, local approval, escalation, goals and weekly totals in Chromium. |
 
 These checks cover research and routing. They do not measure response rates, meetings, sales or actual Gemini quality. The [operations evidence map](docs/operations-playbook.md#what-the-work-demonstrates) distinguishes working controls from proposed field exercises.

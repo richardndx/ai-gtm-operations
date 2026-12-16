@@ -79,3 +79,9 @@ The second group used the revised buyer prompt. Since the accounts changed too, 
 | [NewYork-Presbyterian](https://www.nyp.org/patients-visitors/medical-records) | Hold | The 84-word draft exceeded the 75-word limit and assumed manual data entry. | Do staff use the same queue for paper requests and requests submitted through Connect? |
 
 **Offline replay.** I added checks for repeated sentences, question count, possible overstatements and portal pitches where the source mentions a digital option. The screen flagged all four saved drafts against captured source text, including the three previously passed to review. These are reasons for human inspection. The checks were designed using these examples, so performance on new accounts remains unmeasured. The revised writer and critic prompts still need a live run.
+
+## Paired writer and critic retest
+
+From the original pilot directory, run `python -m src.retest` once the daily budget permits. The script requires the local pilot database and checks all four saved page hashes before asking for a key. It holds the original quotes and proposed roles fixed, runs the revised writer and screens each draft before using the critic. Up to eight Gemini calls share the local dashboard budget. No repeat research, CRM changes or sends occur.
+
+Review `private/retest.json` locally. Separate live calls from cache hits and errors. An automated pass still needs a human decision. Randomize the order of each pair and check the offer, accuracy, recipient fit and one clear question before choosing an email. Report ties and pairs where neither draft is usable. These four examples informed the changes, so improvement on them needs confirmation on fresh accounts.
