@@ -8,15 +8,19 @@ Turn on **Demo mode** to review sample drafts, check why an account is on hold a
 
 [![Fieldwork dashboard showing 19 accounts ready for review, 10 on hold and 21 disqualified](docs/overview.png)](https://richardndx.github.io/ai-gtm-operations/)
 
-The public dashboard shows a read-only snapshot of [50 organizations](domains.csv). The separate Gemini pilot covered eight accounts. No emails were sent.
+The public dashboard shows [50 organizations](domains.csv). **Ready for review** means there’s enough evidence for a person to assess the draft. **On hold** means a specific question needs research first. The separate Gemini pilot covered eight accounts. No emails were sent.
 
 ## The email I would have stopped
 
-The AI suggested a patient portal to Cleveland Clinic. Its reviewer approved the draft after seeing a quote about fax and mail. The [same page](https://my.clevelandclinic.org/patients/information/medical-records) already offered MyChart.
+Gemini drafted an email suggesting that Cleveland Clinic add an online portal for medical records. The AI reviewer saw only the instructions for fax and mail, so it let the pitch through.
 
-I rewrote the opening around the one thing the page couldn’t tell me.
+I checked the [full records page](https://my.clevelandclinic.org/patients/information/medical-records). Cleveland Clinic already offers **MyChart, an online portal where patients can request their records**. Pitching a portal would have told the buyer we hadn’t done our homework.
 
-> Your records page lists MyChart alongside fax and mail. When someone follows up in MyChart about a faxed request, how does your team check whether it arrived?
+Here’s the opening I’d use with the person who manages records requests.
+
+> I saw that patients can request medical records online or by fax. If a patient faxes a records request, can they check its status in MyChart?
+
+The answer changes my next step. If patients can already track a fax online, I’d drop that pitch. If they have to call, I’d ask how often staff take those calls and how much time they spend looking up requests before suggesting automation.
 
 In the [eight-account pilot](docs/evaluation-results.md#outreach-quality-review), three of four drafts passed automated review. I found problems in all four. I added checks for existing digital options, repeated sentences and language that made an optional step sound mandatory. Replaying the drafts flagged all four. The next test is to try the checks on fresh accounts.
 
