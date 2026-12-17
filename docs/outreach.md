@@ -1,8 +1,8 @@
 # From public evidence to a first conversation
 
-I revisited ten accounts that had already passed the research screen. All ten pages returned a review signal. This checks whether the evidence still exists on a selected list. The separate 20-page evaluation measures routing quality.
+I wrote these ten cold emails to find out whether a paperwork step actually costs the prospect time. Each starts with something I verified on the organization’s website and asks about something the page couldn’t tell me.
 
-The application produced industry templates. I rewrote the openings below around a specific handoff on each page. Each suggested buyer is a role to verify. All ten drafts are pending review. No contacts have been verified and no messages have been sent. Reply and meeting rates are undefined.
+I chose a likely buyer for each draft. I haven’t verified individual contacts or sent these emails.
 
 [Capture log](../evaluation/pilot.csv) · [Qualification and escalation playbook](operations-playbook.md)
 
@@ -56,11 +56,13 @@ BECU offers electronic submission and lets members bring in signed forms. When s
 
 Suggested owner · Health information management director
 
-**Fax and mail requests**
+**Tracking faxed records requests**
 
 **Revised**
 
-Your records page lists MyChart alongside fax and mail. When someone follows up in MyChart about a faxed request, how does your team check whether it arrived?
+I saw that patients can request medical records online or by fax. If a patient faxes a records request, can they check its status in MyChart?
+
+MyChart is Cleveland Clinic’s online patient portal. The clinic explains how to request records online, but I couldn’t tell whether patients could also track faxed requests there. I’d ask before assuming staff have to look them up manually.
 
 The earlier version below is my own draft. In a separate test, [Gemini suggested a portal the clinic already had](evaluation-results.md#cleveland-clinic-draft).
 
@@ -132,7 +134,7 @@ Suggested owner · Health information management director
 
 **Following up on a mailed release**
 
-UCSF Health provides a mail option for people requesting records outside MyChart. How can someone without a portal account confirm you received the release? I’d be happy to share a short outline for a receipt process.
+UCSF Health provides a mail option for people requesting records outside its online patient portal, MyChart. How can someone without a portal account confirm you received the release? I’d be happy to share a short outline for a receipt process.
 
 ## When a prospect responds
 
