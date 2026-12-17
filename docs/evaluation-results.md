@@ -78,7 +78,7 @@ The second group used the revised buyer prompt. Since the accounts changed too, 
 | Account | Original decision | Review finding | Opening question I’d use now |
 |---|---|---|---|
 | [UCLA](https://registrar.ucla.edu/forms) | Review | The draft assumed students submit handwritten forms. The page offers that option alongside interactive forms. | When students fill out a form online and then print it, how do they know which office should receive it? |
-| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and pitched a service the clinic already offers through MyChart, its online patient portal. | If a patient faxes a records request, can they check its status in MyChart? |
+| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and pitched a service the clinic already offers through MyChart, its online patient portal. | When a patient faxes a records request, does your team confirm receipt manually or is it automatic? |
 | [Sutter Health](https://www.sutterhealth.org/patient-resources/records-planning/request-medical-records) | Review | The draft proposed an identity portal without checking an existing online request and ID upload option. | How do you confirm receipt for patients who choose mail over the online request form? |
 | [NewYork-Presbyterian](https://www.nyp.org/patients-visitors/medical-records) | Hold | The 84-word draft exceeded the 75-word limit and assumed manual data entry. | Do staff use the same queue for paper requests and requests submitted through Connect? |
 
@@ -90,7 +90,7 @@ Gemini made this suggestion twice in the same email.
 
 > You might consider implementing a secure digital portal to streamline these document transfers.
 
-The reviewer saw only the excerpt about fax and mail. On the full page, I found that patients can already request records through MyChart, Cleveland Clinic’s online portal. [My revised opening](outreach.md#cleveland-clinic) asks whether patients can also track faxed requests there. I haven’t confirmed how the clinic handles that step.
+The reviewer saw only the excerpt about fax and mail. On the full page, I found that patients can already request records through MyChart, Cleveland Clinic’s online portal. [My revised opening](outreach.md#cleveland-clinic) asks whether staff confirm faxed requests manually or automatically. I haven’t confirmed how the clinic handles that step.
 
 ## Paired writer and critic retest
 
