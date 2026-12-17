@@ -1,5 +1,9 @@
 # What changed when I stopped treating every form as a lead?
 
+I tested whether a sales rep could use a company’s public instructions to decide where to spend research time. A downloadable file alone was a weak signal. On 20 pages, requiring evidence of a manual step removed eight irrelevant picks and missed one relevant account.
+
+[See the four AI drafts I reviewed](#outreach-quality-review) for the separate test of email quality.
+
 ## Capture
 
 On December 16, 2026, 50 selected public HTML pages yielded 965 unique-per-page candidate links including 642 PDF links. Links include reference material. Neither count represents leads. Sources were purposefully selected and inaccessible candidates were replaced during curation. The first ten selected URLs passed direct HTTPX and BeautifulSoup checks. On a separate repeat check nine succeeded and one returned an HTTP error. See the two CSVs in evaluation. The capture measures the pages available during collection, not general web success rates.
@@ -71,10 +75,10 @@ The second report retains the first four results and adds four different organiz
 
 The second group used the revised buyer prompt. Since the accounts changed too, these results cannot isolate the effect of the prompt. The original evaluator saw only the selected quote, leaving it easy to miss alternatives elsewhere on the page.
 
-| Account | Original decision | Review finding | Better opening question |
+| Account | Original decision | Review finding | Opening question I’d use now |
 |---|---|---|---|
 | [UCLA](https://registrar.ucla.edu/forms) | Review | The draft assumed students submit handwritten forms. The page offers that option alongside interactive forms. | When students fill out a form online and then print it, how do they know which office should receive it? |
-| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and suggested a portal despite the MyChart option. | When someone follows up in MyChart about a faxed request, how does your team check whether it arrived? |
+| [Cleveland Clinic](https://my.clevelandclinic.org/patients/information/medical-records) | Review | The draft repeated two sentences and pitched a service the clinic already offers through MyChart, its online patient portal. | If a patient faxes a records request, can they check its status in MyChart? |
 | [Sutter Health](https://www.sutterhealth.org/patient-resources/records-planning/request-medical-records) | Review | The draft proposed an identity portal without checking an existing online request and ID upload option. | How do you confirm receipt for patients who choose mail over the online request form? |
 | [NewYork-Presbyterian](https://www.nyp.org/patients-visitors/medical-records) | Hold | The 84-word draft exceeded the 75-word limit and assumed manual data entry. | Do staff use the same queue for paper requests and requests submitted through Connect? |
 
@@ -86,7 +90,7 @@ Gemini made this suggestion twice in the same email.
 
 > You might consider implementing a secure digital portal to streamline these document transfers.
 
-The reviewer checked the fax and mail instructions. I checked the rest of the page and found MyChart. In [my rewrite](outreach.md#cleveland-clinic), I asked how staff confirm receipt when a patient switches channels.
+The reviewer saw only the excerpt about fax and mail. On the full page, I found that patients can already request records through MyChart, Cleveland Clinic’s online portal. [My revised opening](outreach.md#cleveland-clinic) asks whether patients can also track faxed requests there. I haven’t confirmed how the clinic handles that step.
 
 ## Paired writer and critic retest
 
