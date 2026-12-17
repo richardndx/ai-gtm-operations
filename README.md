@@ -18,9 +18,9 @@ I checked the [full records page](https://my.clevelandclinic.org/patients/inform
 
 Here’s the opening I’d use with the person who manages records requests.
 
-> I saw that patients can request medical records online or by fax. If a patient faxes a records request, can they check its status in MyChart?
+> I saw that patients can request records through MyChart or by fax. When a patient faxes a records request, does your team confirm receipt manually or is it automatic?
 
-The answer changes my next step. If patients can already track a fax online, I’d drop that pitch. If they have to call, I’d ask how often staff take those calls and how much time they spend looking up requests before suggesting automation.
+If confirmation is automatic, I’d drop that pitch. If staff do it by hand, I’d ask how often and how much time it takes. If nobody sends a confirmation, I’d ask whether patients call to check. I’d only suggest automation if the team described a problem worth solving.
 
 In the [eight-account pilot](docs/evaluation-results.md#outreach-quality-review), three of four drafts passed automated review. I found problems in all four. I added checks for existing digital options, repeated sentences and language that made an optional step sound mandatory. Replaying the drafts flagged all four. The next test is to try the checks on fresh accounts.
 
