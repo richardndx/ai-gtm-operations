@@ -60,9 +60,9 @@ Suggested owner · Health information management director
 
 **Revised**
 
-I saw that patients can request medical records online or by fax. If a patient faxes a records request, can they check its status in MyChart?
+I saw that patients can request records through MyChart or by fax. When a patient faxes a records request, does your team confirm receipt manually or is it automatic?
 
-MyChart is Cleveland Clinic’s online patient portal. The clinic explains how to request records online, but I couldn’t tell whether patients could also track faxed requests there. I’d ask before assuming staff have to look them up manually.
+MyChart is Cleveland Clinic’s online patient portal. The public page doesn’t explain how staff handle faxes. If the team confirms receipt by hand, my follow-up would be “About how much time does that take in a typical week?”
 
 The earlier version below is my own draft. In a separate test, [Gemini suggested a portal the clinic already had](evaluation-results.md#cleveland-clinic-draft).
 
